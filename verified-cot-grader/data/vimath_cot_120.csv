@@ -1,0 +1,339 @@
+﻿id,problem_id,student_name,class_name,student_solution,ground_truth_score,ground_truth_error,note
+S001,P1,Nguyễn Minh Anh,5A1,"Số tiền mua 5 chiếc bánh mì là: 5 x 12000 = 60000 (đồng)
+Tổng số tiền Lan đã mua bánh và sữa là: 60000 + 5000 = 65000 (đồng)
+Số tiền Lan còn lại là: 100000 - 65000 = 35000 (đồng)
+Đáp số: 35000 đồng",2.0,CORRECT,"Lời giải chuẩn, chính xác từng bước."
+S002,P1,Trần Gia Bảo,5A1,"Tiền mua 5 bánh mì là: 5 x 12000 = 60000 (đồng)
+Sau khi mua bánh mì Lan còn lại: 100000 - 60000 = 40000 (đồng)
+Sau khi mua thêm sữa Lan còn lại: 40000 - 5000 = 35000 (đồng)
+Đáp số: 35000 đồng",2.0,CORRECT,Cách giải khác hợp lệ (trừ lần lượt).
+S003,P1,Lê Hoàng Nam,5A1,"Số tiền mua 5 chiếc bánh mì là: 5 x 12000 = 50000 (đồng)
+Tổng số tiền Lan đã chi là: 50000 + 5000 = 55000 (đồng)
+Số tiền Lan còn lại là: 100000 - 55000 = 45000 (đồng)
+Đáp số: 45000 đồng",1.25,CALCULATOR_ERROR,"Sai tính toán bước 1 (5x12000=50000), bước 2-3 đúng theo lỗi dây chuyền (ECF)."
+S004,P1,Phạm Thu Hà,5A1,"Số tiền mua 5 bánh mì là: 5 x 12000 = 60000 (đồng)
+Tổng số tiền đã chi là: 60000 + 5000 = 65000 (đồng)
+Số tiền còn lại là: 100000 - 65000 = 45000 (đồng)
+Đáp số: 45000 đồng",1.75,CALCULATOR_ERROR,"Đúng bước 1-2, sai phép trừ cuối (100000 - 65000 = 45000)."
+S005,P1,Đỗ Quốc Khánh,5A1,"Số tiền mua 5 chiếc bánh mì là: 5 x 12000 = 60000 (đồng)
+Tổng số tiền Lan đã chi mua bánh và sữa là: 60000 + 5000 = 65000 (đồng)
+Đáp số: 65000 đồng",1.25,ONE_STEP_MISSING,Làm đúng 2 bước đầu nhưng quên bước trừ để tìm tiền còn lại.
+S006,P1,Vũ Ngọc Linh,5A2,"Số tiền mua bánh mì là: 5 x 12000 = 60000 (đồng)
+Tổng số tiền đã chi là: 60000 + 12000 = 72000 (đồng)
+Đáp số: 72000 đồng",0.5,SYMBOL_MAPPING_ERROR,Gán nhầm giá sữa 5000 thành giá bánh 12000.
+S007,P1,Bùi Đức Mạnh,5A2,Đáp số: 35000 đồng,0.5,CORRECT_BY_CHANCE,"Chỉ ghi đáp số cuối, không có lập luận trung gian."
+S008,P1,Hoàng Thảo Vy,5A2,"Ta lấy 100000 - 65000 = 35000 (đồng)
+Đáp số: 35000 đồng",0.5,CORRECT_BY_CHANCE,Tự nhiên xuất hiện số 65000 không chứng minh từ dữ kiện đề.
+S009,P1,Ngô Tuấn Kiệt,5A2,"Tổng số tiền là: 100000 + 12000 = 112000 (đồng)
+Số tiền còn lại là: 112000 + 5000 = 117000 (đồng)
+Đáp số: 117000 đồng",0.0,SEMANTIC_ERROR,Cộng dồn tiền thay vì nhân số lượng và trừ chi tiêu.
+S010,P1,Đặng Hải Yến,5A2,"Giá một chiếc bánh và sữa là: 12000 + 5000 = 17000 (đồng)
+Số tiền Lan còn lại là: 100000 - 17000 = 83000 (đồng)
+Đáp số: 83000 đồng",0.0,SEMANTIC_ERROR,Hiểu sai đề: chỉ tính tiền 1 chiếc bánh mì thay vì 5 chiếc.
+S011,P2,Lý Minh Khôi,5A1,"Phụ phí 25% của hóa đơn là: 40 x 25% = 10 (nghìn đồng)
+Tiền hàng sau phụ phí là: 40 + 10 = 50 (nghìn đồng)
+Tổng số tiền Minh phải trả là: 50 + 3 + 4 = 57 (nghìn đồng)
+Đáp số: 57 nghìn đồng",2.0,CORRECT,Chính xác hoàn toàn.
+S012,P2,Phan Khánh Chi,5A1,"Tiền hàng kèm 25% phụ phí là: 40 x 1.25 = 50 (nghìn đồng)
+Tổng phí giao hàng và tiền thưởng là: 3 + 4 = 7 (nghìn đồng)
+Tổng số tiền Minh phải trả là: 50 + 7 = 57 (nghìn đồng)
+Đáp số: 57 nghìn đồng",2.0,CORRECT,Cách giải khác hợp lệ (nhân hệ số 1.25).
+S013,P2,Võ Nhật Minh,5A1,"Phụ phí 25% của hóa đơn là: 40 x 25% = 12 (nghìn đồng)
+Tiền hàng sau phụ phí là: 40 + 12 = 52 (nghìn đồng)
+Tổng số tiền Minh trả là: 52 + 3 + 4 = 59 (nghìn đồng)
+Đáp số: 59 nghìn đồng",1.5,CALCULATOR_ERROR,"Sai phép tính phần trăm bước 1 (ra 12 thay vì 10), bước sau đúng theo ECF."
+S014,P2,Trịnh Bảo Ngọc,5A1,"Phụ phí 25% của hóa đơn là: 40 x 25% = 10 (nghìn đồng)
+Tiền hàng sau phụ phí là: 40 + 10 = 50 (nghìn đồng)
+Tổng số tiền Minh phải trả là: 50 + 3 + 4 = 58 (nghìn đồng)
+Đáp số: 58 nghìn đồng",1.75,CALCULATOR_ERROR,Cộng nhầm ở bước cuối (50 + 3 + 4 = 58).
+S015,P2,Dương Quang Huy,5A1,"Phụ phí 25% trên hóa đơn là: 40 x 25% = 10 (nghìn đồng)
+Tiền hàng sau phụ phí là: 40 + 10 = 50 (nghìn đồng)
+Cộng thêm phí vận chuyển Minh phải trả là: 50 + 3 = 53 (nghìn đồng)
+Đáp số: 53 nghìn đồng",1.25,ONE_STEP_MISSING,Bỏ sót khoản thưởng 4 nghìn đồng (lỗi PaLM 62B ở Hình 10 bài báo gốc).
+S016,P2,Mai Phương Thảo,5A2,"Phụ phí 25% trên hóa đơn là: 40 x 25% = 10 (nghìn đồng)
+Tiền sau phụ phí cộng tiền thưởng là: 40 + 4 = 44 (nghìn đồng)
+Đáp số: 44 nghìn đồng",0.75,SYMBOL_MAPPING_ERROR,"Bước 1 đúng, bước 2 thay nhầm phụ phí 10 thành 4."
+S017,P2,Tô Anh Quân,5A2,"Ta lấy 40 + 25 - 8 = 57 (nghìn đồng)
+Vậy Minh phải trả 57 nghìn đồng.",0.5,CORRECT_BY_CHANCE,Đáp số trùng 57 nhưng phép tính vô nghĩa.
+S018,P2,Đinh Ngọc Hân,5A2,Đáp số: 57 nghìn đồng,0.5,CORRECT_BY_CHANCE,Chỉ ghi đáp số cuối.
+S019,P2,Nguyễn Minh Anh,5A2,"Phụ phí 25% cộng vào là: 40 + 25 = 65 (nghìn đồng)
+Tổng số tiền phải trả là: 65 + 3 + 4 = 72 (nghìn đồng)
+Đáp số: 72 nghìn đồng",0.0,SEMANTIC_ERROR,Hiểu sai 25% là cộng thẳng 25 nghìn đồng.
+S020,P2,Trần Gia Bảo,5A2,"Tiền phải trả là: 40 - 3 - 4 = 33 (nghìn đồng)
+Đáp số: 33 nghìn đồng",0.0,SEMANTIC_ERROR,Trừ ngược các khoản phí thay vì cộng thêm.
+S021,P3,Lê Hoàng Nam,5A2,"Số bông hoa hồng trong vườn là: 3 x 25 = 75 (bông)
+Tổng số cái gai hoa hồng là: 75 x 8 = 600 (cái gai)
+Đáp số: 600 cái gai",2.0,CORRECT,Đúng hoàn toàn.
+S022,P3,Phạm Thu Hà,5A2,"Số gai trên một bụi hoa hồng là: 25 x 8 = 200 (cái gai)
+Tổng số cái gai trên 3 bụi là: 200 x 3 = 600 (cái gai)
+Đáp số: 600 cái gai",2.0,CORRECT,Cách giải khác hợp lệ (tính số gai mỗi bụi trước).
+S023,P3,Đỗ Quốc Khánh,5A2,"Số bông hoa hồng là: 3 x 25 = 75 (bông)
+Tổng số cái gai hoa hồng là: 75 x 8 = 300 (cái gai)
+Đáp số: 300 cái gai",1.5,CALCULATOR_ERROR,Chuyển thể Bảng 10 bài báo gốc: đúng lập luận nhưng 75 x 8 = 300.
+S024,P3,Vũ Ngọc Linh,5A2,"Số bông hoa hồng là: 3 x 25 = 65 (bông)
+Tổng số cái gai là: 65 x 8 = 520 (cái gai)
+Đáp số: 520 cái gai",1.25,CALCULATOR_ERROR,"Nhân sai bước 1 (3 x 25 = 65), bước 2 đúng theo ECF."
+S025,P3,Bùi Đức Mạnh,5A2,"Tổng số bông hoa hồng trong vườn là: 3 x 25 = 75 (bông)
+Đáp số: 75 cái gai",1.0,ONE_STEP_MISSING,Đúng bước 1 nhưng quên nhân 8 gai mỗi bông.
+S026,P3,Hoàng Thảo Vy,5A1,"Số bông hoa hồng trong vườn là: 3 x 25 = 75 (bông)
+Đáp số: 75 bông",1.0,ONE_STEP_MISSING,Chỉ tìm số bông hoa mà chưa tìm số gai.
+S027,P3,Ngô Tuấn Kiệt,5A1,Vậy vườn có tất cả 600 cái gai.,0.5,CORRECT_BY_CHANCE,Chỉ ghi đáp số cuối.
+S028,P3,Đặng Hải Yến,5A1,"Ta lấy 25 x 24 = 600 (cái gai)
+Đáp số: 600 cái gai",0.5,CORRECT_BY_CHANCE,Thiếu bước giải thích số 24 lấy từ đâu.
+S029,P3,Lý Minh Khôi,5A1,"Số bông hoa hồng là: 3 + 25 = 28 (bông)
+Tổng số cái gai là: 28 + 8 = 36 (cái gai)
+Đáp số: 36 cái gai",0.0,SEMANTIC_ERROR,Dùng phép cộng thay vì phép nhân.
+S030,P3,Phan Khánh Chi,5A1,"Tổng số cái gai là: 25 - 8 - 3 = 14 (cái gai)
+Đáp số: 14 cái gai",0.0,SEMANTIC_ERROR,Hiểu sai hoàn toàn quan hệ nhân giữa các đại lượng.
+S031,P4,Võ Nhật Minh,6A1,"Hai lần số đồng xu vàng là: 110 + 30 = 140 (đồng)
+Số đồng xu vàng An có là: 140 : 2 = 70 (đồng)
+Đáp số: 70 đồng xu vàng",2.0,CORRECT,Đúng chuẩn công thức tổng hiệu.
+S032,P4,Trịnh Bảo Ngọc,6A1,"Hai lần số đồng xu bạc là: 110 - 30 = 80 (đồng)
+Số đồng xu bạc là: 80 : 2 = 40 (đồng)
+Số đồng xu vàng là: 40 + 30 = 70 (đồng)
+Đáp số: 70 đồng xu vàng",2.0,CORRECT,Cách giải khác hợp lệ (tìm số bé trước rồi cộng hiệu).
+S033,P4,Dương Quang Huy,6A1,"Hai lần số đồng xu vàng là: 110 + 30 = 140 (đồng)
+Số đồng xu vàng là: 140 : 2 = 60 (đồng)
+Đáp số: 60 đồng xu vàng",1.5,CALCULATOR_ERROR,"Bước 1 đúng, bước 2 chia nhầm 140 : 2 = 60."
+S034,P4,Mai Phương Thảo,6A1,"Hai lần số đồng xu vàng là: 110 + 30 = 150 (đồng)
+Số đồng xu vàng là: 150 : 2 = 75 (đồng)
+Đáp số: 75 đồng xu vàng",1.25,CALCULATOR_ERROR,"Cộng nhầm 110 + 30 = 150, bước 2 chia đúng theo ECF."
+S035,P4,Tô Anh Quân,6A1,"Hai lần số đồng xu vàng là: 110 + 30 = 140 (đồng)
+Đáp số: 140 đồng xu vàng",1.0,ONE_STEP_MISSING,Quên chia đôi ở bước cuối.
+S036,P4,Đinh Ngọc Hân,6A1,"Tổng và hiệu là: 110 + 30 = 140 (đồng)
+Vậy An có 140 đồng xu vàng.",1.0,ONE_STEP_MISSING,Thiếu bước chia 2.
+S037,P4,Nguyễn Minh Anh,6A1,Đáp số: 70 đồng xu vàng,0.5,CORRECT_BY_CHANCE,Chỉ ghi đáp số.
+S038,P4,Trần Gia Bảo,6A1,"Ta lấy 110 - 40 = 70 (đồng)
+Đáp số: 70 đồng xu vàng",0.5,CORRECT_BY_CHANCE,Đáp số đúng nhưng tự bịa số 40 không lập luận.
+S039,P4,Lê Hoàng Nam,6A1,"Số đồng xu bạc là: 110 - 30 = 80 (đồng)
+Số đồng xu vàng là: 110 - 80 = 30 (đồng)
+Đáp số: 30 đồng xu vàng",0.0,SEMANTIC_ERROR,Chuyển thể Bảng 11 bài báo gốc: quên chia 2 khi tìm tổng-hiệu.
+S040,P4,Phạm Thu Hà,6A1,"Số đồng xu vàng là: 110 : 2 = 55 (đồng)
+Đáp số: 55 đồng xu vàng",0.0,SEMANTIC_ERROR,Bỏ qua dữ kiện chênh lệch 30 đồng xu.
+S041,P5,Đỗ Quốc Khánh,7A1,"Thời gian tàu đi lúc đầu là: 4 - 1 = 3 (giờ)
+Quãng đường tàu đã đi là: 3 x 10 = 30 (km)
+Thời gian tàu quay trở về là: 30 : 6 = 5 (giờ)
+Đáp số: 5 giờ",2.0,CORRECT,Đúng hoàn toàn.
+S042,P5,Vũ Ngọc Linh,7A1,"Tàu đi từ 1 giờ đến 4 giờ hết: 4 - 1 = 3 (giờ)
+Độ dài quãng đường xuôi là: 10 x 3 = 30 (km)
+Lúc về tàu đi hết thời gian: 30 : 6 = 5 (giờ)
+Đáp số: 5 giờ",2.0,CORRECT,Cách diễn đạt khác nhưng chính xác từng bước.
+S043,P5,Bùi Đức Mạnh,7A1,"Thời gian tàu đi lúc đầu là: 4 - 1 = 3 (giờ)
+Quãng đường tàu đi được là: 3 x 10 = 30 (km)
+Thời gian tàu quay về là: 30 : 6 = 6 (giờ)
+Đáp số: 6 giờ",1.75,CALCULATOR_ERROR,Chia sai ở bước cuối (30 : 6 = 6).
+S044,P5,Hoàng Thảo Vy,7A1,"Thời gian tàu đi lúc đầu là: 4 - 1 = 3 (giờ)
+Quãng đường tàu đi là: 3 x 10 = 36 (km)
+Thời gian tàu quay về là: 36 : 6 = 6 (giờ)
+Đáp số: 6 giờ",1.5,CALCULATOR_ERROR,"Nhân sai bước 2 (3 x 10 = 36), bước 3 tính đúng theo ECF."
+S045,P5,Ngô Tuấn Kiệt,7A1,"Thời gian tàu đi lúc đầu là: 4 - 1 = 3 (giờ)
+Quãng đường tàu đã đi là: 3 x 10 = 30 (km)
+Đáp số: 30 giờ",1.25,ONE_STEP_MISSING,Thiếu bước chia cho vận tốc lúc về.
+S046,P5,Đặng Hải Yến,7A1,"Thời gian tàu đi lúc đầu là: 4 - 1 = 3 (giờ)
+Quãng đường tàu đi được là: 3 x 6 = 18 (km)
+Đáp số: 18 giờ",0.5,SYMBOL_MAPPING_ERROR,Chuyển thể Hình 10 (lỗi PaLM 62B): nhầm vận tốc về 6 thay vì 10.
+S047,P5,Lý Minh Khôi,7A1,"Ta lấy 10 - 6 + 1 = 5 (giờ)
+Đáp số: 5 giờ",0.5,CORRECT_BY_CHANCE,Trùng đáp số 5 nhưng công thức hoàn toàn sai.
+S048,P5,Phan Khánh Chi,7A1,Đáp số: 5 giờ,0.5,CORRECT_BY_CHANCE,Không có bước lập luận.
+S049,P5,Võ Nhật Minh,7A1,"Thời gian đi về là: 10 + 6 = 16 (giờ)
+Đáp số: 16 giờ",0.0,SEMANTIC_ERROR,Cộng hai vận tốc ra thời gian.
+S050,P5,Trịnh Bảo Ngọc,7A1,"Quãng đường là: 4 x 6 = 24 (km)
+Thời gian về là: 24 : 10 = 2.4 (giờ)
+Đáp số: 2.4 giờ",0.0,SEMANTIC_ERROR,Sai cả thời gian đi lẫn đảo ngược vận tốc đi và về.
+S051,P6,Dương Quang Huy,8A1,"Ta có phương trình: 2x + 6 = 20
+Chuyển vế sang phải: 2x = 20 - 6
+Thu gọn ta được: 2x = 14
+Chia cả hai vế cho 2: x = 7
+Vậy nghiệm của phương trình là x = 7.",2.0,CORRECT,Biến đổi tương đương chuẩn.
+S052,P6,Mai Phương Thảo,8A1,"Chia cả hai vế cho 2 ta được: x + 3 = 10
+Chuyển vế suy ra: x = 7
+Vậy x = 7.",2.0,CORRECT,Cách giải khác hợp lệ (chia 2 trước).
+S053,P6,Tô Anh Quân,8A1,"Ta có: 2x + 6 = 20
+Chuyển vế: 2x = 26
+Chia hai vế cho 2: x = 13
+Vậy x = 13.",0.0,CALCULATOR_ERROR,Chuyển vế quên đổi dấu (+6 không đổi thành -6).
+S054,P6,Đinh Ngọc Hân,8A1,"Ta có: 2x + 6 = 20
+Chuyển vế: 2x = 14
+Chia hai vế cho 2: x = 8
+Vậy x = 8.",1.0,CALCULATOR_ERROR,"Chuyển vế đúng (2x = 14), bước chia 14:2 sai ra 8."
+S055,P6,Nguyễn Minh Anh,8A1,"Ta có: 2x + 6 = 20
+Chuyển vế ta được: 2x = 14
+Vậy phương trình có 2x = 14.",1.0,ONE_STEP_MISSING,"Dừng lại ở 2x = 14, quên chia 2 tìm x."
+S056,P6,Trần Gia Bảo,8A1,"Chuyển vế: 2x = 20 - 6
+Vậy x = 14.",1.0,CALCULATOR_ERROR,Biến đổi từ 2x = 14 sang x = 14 sai.
+S057,P6,Lê Hoàng Nam,8A1,Vậy x = 7.,0.5,CORRECT_BY_CHANCE,"Chỉ ghi nghiệm, không trình bày bước giải."
+S058,P6,Phạm Thu Hà,8A1,Thử nhẩm thấy 2x + 6 = 20 nên đáp số là 7.,0.5,CORRECT_BY_CHANCE,Không có biến đổi đại số trung gian.
+S059,P6,Đỗ Quốc Khánh,8A1,"Ta lấy 20 + 6 + 2 = 28
+Vậy x = 28.",0.0,SEMANTIC_ERROR,Không biết cách giải phương trình bậc nhất.
+S060,P6,Vũ Ngọc Linh,8A1,"Ta lấy 20 - 2 = 18
+Vậy x = 18.",0.0,SEMANTIC_ERROR,Lập luận đại số sai hoàn toàn.
+S061,P7,Bùi Đức Mạnh,6A1,"Nửa chu vi mảnh vườn hình chữ nhật là: 56 : 2 = 28 (m)
+Chiều rộng mảnh vườn là: 28 - 18 = 10 (m)
+Diện tích mảnh vườn là: 18 x 10 = 180 (m2)
+Đáp số: 180 m2",2.0,CORRECT,Chính xác từng bước.
+S062,P7,Hoàng Thảo Vy,6A1,"Hai lần chiều dài mảnh vườn là: 18 x 2 = 36 (m)
+Hai lần chiều rộng là: 56 - 36 = 20 (m)
+Chiều rộng mảnh vườn là: 20 : 2 = 10 (m)
+Diện tích mảnh vườn là: 18 x 10 = 180 (m2)
+Đáp số: 180 m2",2.0,CORRECT,Cách giải khác hợp lệ (tính 2 lần chiều dài trước).
+S063,P7,Ngô Tuấn Kiệt,6A1,"Nửa chu vi mảnh vườn là: 56 : 2 = 26 (m)
+Chiều rộng mảnh vườn là: 26 - 18 = 8 (m)
+Diện tích mảnh vườn là: 18 x 8 = 144 (m2)
+Đáp số: 144 m2",1.25,CALCULATOR_ERROR,"Chia nhầm nửa chu vi (56:2=26), bước 2-3 đúng theo ECF."
+S064,P7,Đặng Hải Yến,6A1,"Nửa chu vi mảnh vườn là: 56 : 2 = 28 (m)
+Chiều rộng mảnh vườn là: 28 - 18 = 10 (m)
+Diện tích mảnh vườn là: 18 x 10 = 190 (m2)
+Đáp số: 190 m2",1.75,CALCULATOR_ERROR,Nhân nhầm bước cuối (18 x 10 = 190).
+S065,P7,Lý Minh Khôi,6A1,"Nửa chu vi mảnh vườn là: 56 : 2 = 28 (m)
+Chiều rộng mảnh vườn là: 28 - 18 = 10 (m)
+Đáp số: 10 m2",1.25,ONE_STEP_MISSING,Tìm đúng chiều rộng nhưng quên bước tính diện tích.
+S066,P7,Phan Khánh Chi,6A1,"Nửa chu vi mảnh vườn là: 56 : 2 = 28 (m)
+Chiều rộng mảnh vườn là: 56 - 18 = 38 (m)
+Đáp số: 38 m",0.5,SYMBOL_MAPPING_ERROR,Tính đúng nửa chu vi 28 nhưng khi trừ lại lấy nhầm chu vi 56.
+S067,P7,Võ Nhật Minh,6A1,Đáp số: 180 m2,0.5,CORRECT_BY_CHANCE,Chỉ ghi đáp số.
+S068,P7,Trịnh Bảo Ngọc,6A1,"Ta lấy 18 x 10 = 180 (m2)
+Đáp số: 180 m2",0.5,CORRECT_BY_CHANCE,Thiếu chứng minh chiều rộng bằng 10 m.
+S069,P7,Dương Quang Huy,6A1,"Chiều rộng mảnh vườn là: 56 - 18 = 38 (m)
+Diện tích là: 38 x 18 = 684 (m2)
+Đáp số: 684 m2",0.0,SEMANTIC_ERROR,Quên chia đôi chu vi trước khi trừ chiều dài.
+S070,P7,Mai Phương Thảo,6A1,"Diện tích mảnh vườn là: 56 x 18 = 1008 (m2)
+Đáp số: 1008 m2",0.0,SEMANTIC_ERROR,Nhầm chu vi là chiều rộng.
+S071,P8,Tô Anh Quân,5A1,"Số vận động viên của mỗi trường là: 2 x 5 = 10 (người)
+Tổng số người mỗi trường cử là: 10 + 2 = 12 (người)
+Tổng số người cả 4 trường đã cử là: 4 x 12 = 48 (người)
+Đáp số: 48 người",2.0,CORRECT,Chính xác hoàn toàn.
+S072,P8,Đinh Ngọc Hân,5A1,"Tổng số đội của 4 trường là: 4 x 2 = 8 (đội)
+Mỗi đội gồm VĐV và HLV có số người là: 5 + 1 = 6 (người)
+Tổng số người cả 4 trường cử là: 8 x 6 = 48 (người)
+Đáp số: 48 người",2.0,CORRECT,Cách giải khác hợp lệ (tính tổng số đội trước).
+S073,P8,Nguyễn Minh Anh,5A1,"Số vận động viên mỗi trường là: 2 x 5 = 10 (người)
+Tổng số người mỗi trường là: 10 + 2 = 12 (người)
+Tổng số người cả 4 trường là: 4 x 12 = 44 (người)
+Đáp số: 44 người",1.75,CALCULATOR_ERROR,Nhân nhầm ở bước cuối (4 x 12 = 44).
+S074,P8,Trần Gia Bảo,5A1,"Số vận động viên mỗi trường là: 2 x 5 = 12 (người)
+Tổng số người mỗi trường là: 12 + 2 = 14 (người)
+Tổng số người cả 4 trường là: 4 x 14 = 56 (người)
+Đáp số: 56 người",1.25,CALCULATOR_ERROR,"Sai phép nhân bước 1 (2x5=12), bước sau tính đúng theo ECF."
+S075,P8,Lê Hoàng Nam,5A1,"Số vận động viên của mỗi trường là: 2 x 5 = 10 (người)
+Tổng số người của mỗi trường là: 10 + 2 = 12 (người)
+Đáp số: 12 người",1.25,ONE_STEP_MISSING,Quên nhân với 4 trường ở bước cuối.
+S076,P8,Phạm Thu Hà,5A1,"Số vận động viên mỗi trường là: 2 x 5 = 10 (người)
+Tổng số người mỗi trường là: 10 + 4 = 14 (người)
+Đáp số: 14 người",0.5,SYMBOL_MAPPING_ERROR,Gán nhầm 4 trường thành 4 huấn luyện viên của mỗi trường.
+S077,P8,Đỗ Quốc Khánh,5A1,Đáp số: 48 người,0.5,CORRECT_BY_CHANCE,Chỉ ghi đáp số.
+S078,P8,Vũ Ngọc Linh,5A1,"Ta lấy 40 + 8 = 48 (người)
+Đáp số: 48 người",0.5,CORRECT_BY_CHANCE,Không giải thích 40 và 8 tính từ đâu.
+S079,P8,Bùi Đức Mạnh,5A1,"Tổng số người là: 4 + 2 + 5 + 1 = 12 (người)
+Đáp số: 12 người",0.0,SEMANTIC_ERROR,Cộng tất cả các số trong đề bài.
+S080,P8,Hoàng Thảo Vy,5A1,"Tổng số vận động viên là: 4 x 5 = 20 (người)
+Tổng số người là: 20 + 4 = 24 (người)
+Đáp số: 24 người",0.0,SEMANTIC_ERROR,Hiểu sai mỗi trường chỉ có 1 đội thay vì 2 đội.
+S081,P9,Ngô Tuấn Kiệt,7A1,"Số giờ dạy thêm cả tháng là: 4 x 15 = 60 (giờ)
+Tiền công dạy thêm là: 60 x 40 = 2400 (nghìn đồng)
+Tiền công trợ giảng là: 4 x 10 x 45 = 1800 (nghìn đồng)
+Tổng thu nhập cả tháng là: 2400 + 1800 = 4200 (nghìn đồng)
+Đáp số: 4200 nghìn đồng",2.0,CORRECT,Chính xác hoàn toàn.
+S082,P9,Đặng Hải Yến,7A1,"Tiền công dạy thêm một tuần là: 15 x 40 = 600 (nghìn đồng)
+Tiền công trợ giảng một tuần là: 10 x 45 = 450 (nghìn đồng)
+Tổng thu nhập một tuần là: 600 + 450 = 1050 (nghìn đồng)
+Tổng thu nhập cả tháng 4 tuần là: 1050 x 4 = 4200 (nghìn đồng)
+Đáp số: 4200 nghìn đồng",2.0,CORRECT,Cách giải khác hợp lệ (tính thu nhập 1 tuần trước rồi nhân 4).
+S083,P9,Lý Minh Khôi,7A1,"Tiền công dạy thêm là: 4 x 15 x 40 = 2400 (nghìn đồng)
+Tiền công trợ giảng là: 4 x 10 x 45 = 1800 (nghìn đồng)
+Tổng thu nhập là: 2400 + 1800 = 4100 (nghìn đồng)
+Đáp số: 4100 nghìn đồng",1.75,CALCULATOR_ERROR,Cộng nhầm ở bước cuối (2400 + 1800 = 4100).
+S084,P9,Phan Khánh Chi,7A1,"Tiền công dạy thêm là: 4 x 15 x 40 = 2000 (nghìn đồng)
+Tiền công trợ giảng là: 4 x 10 x 45 = 1800 (nghìn đồng)
+Tổng thu nhập là: 2000 + 1800 = 3800 (nghìn đồng)
+Đáp số: 3800 nghìn đồng",1.5,CALCULATOR_ERROR,"Tính sai tiền công dạy thêm (ra 2000 thay vì 2400), bước sau đúng theo ECF."
+S085,P9,Võ Nhật Minh,7A1,"Tiền công dạy thêm trong tháng là: 4 x 15 x 40 = 2400 (nghìn đồng)
+Tiền công trợ giảng trong tháng là: 4 x 10 x 45 = 1800 (nghìn đồng)
+Đáp số: 1800 nghìn đồng",1.5,ONE_STEP_MISSING,Tính đúng hai khoản nhưng quên cộng tổng thu nhập.
+S086,P9,Trịnh Bảo Ngọc,7A1,"Tiền công dạy thêm trong tháng là: 4 x 15 x 40 = 2400 (nghìn đồng)
+Tiền công trợ giảng là: 10 x 45 = 450 (nghìn đồng)
+Đáp số: 450 nghìn đồng",0.75,SYMBOL_MAPPING_ERROR,Quên nhân 4 tuần cho khoản trợ giảng (gán sai hệ số thời gian).
+S087,P9,Dương Quang Huy,7A1,Đáp số: 4200 nghìn đồng,0.5,CORRECT_BY_CHANCE,Chỉ ghi đáp số.
+S088,P9,Mai Phương Thảo,7A1,"Ta có 2400 + 1800 = 4200 (nghìn đồng)
+Đáp số: 4200 nghìn đồng",0.5,CORRECT_BY_CHANCE,Không trình bày cách tính ra 2400 và 1800.
+S089,P9,Tô Anh Quân,7A1,"Tổng thu nhập là: 15 x 40 + 10 x 45 = 1050 (nghìn đồng)
+Đáp số: 1050 nghìn đồng",0.0,SEMANTIC_ERROR,Chỉ tính thu nhập 1 tuần thay vì cả tháng 4 tuần.
+S090,P9,Đinh Ngọc Hân,7A1,"Tổng tiền công là: 40 + 45 = 85 (nghìn đồng)
+Đáp số: 85 nghìn đồng",0.0,SEMANTIC_ERROR,Cộng hai đơn giá thay vì nhân số giờ và số tuần.
+S091,P10,Nguyễn Minh Anh,5A2,"Đổi chiều dài cuộn dây ra cm: 4 x 100 = 400 (cm)
+Số đoạn dây cô Hoa cắt được là: 400 : 50 = 8 (đoạn)
+Đáp số: 8 đoạn dây",2.0,CORRECT,Chuyển thể Hình 10: đổi đơn vị chuẩn và chia chính xác.
+S092,P10,Trần Gia Bảo,5A2,"Đổi 50 cm sang mét là: 50 : 100 = 0.5 (m)
+Số đoạn dây cắt được là: 4 : 0.5 = 8 (đoạn)
+Đáp số: 8 đoạn dây",2.0,CORRECT,Cách giải khác hợp lệ (đổi cm sang mét).
+S093,P10,Lê Hoàng Nam,5A2,"Đổi chiều dài cuộn dây ra cm: 4 x 100 = 400 (cm)
+Số đoạn dây cô Hoa cắt được là: 400 : 50 = 6 (đoạn)
+Đáp số: 6 đoạn dây",1.5,CALCULATOR_ERROR,Đổi đơn vị đúng nhưng chia sai 400 : 50 = 6.
+S094,P10,Phạm Thu Hà,5A2,"Đổi chiều dài cuộn dây ra cm: 4 x 100 = 450 (cm)
+Số đoạn dây cắt được là: 450 : 50 = 9 (đoạn)
+Đáp số: 9 đoạn dây",1.25,CALCULATOR_ERROR,"Nhân nhầm bước đổi đơn vị (4x100=450), bước 2 đúng theo ECF."
+S095,P10,Đỗ Quốc Khánh,5A2,"Đổi chiều dài cuộn dây ra cm: 4 x 100 = 400 (cm)
+Đáp số: 400 đoạn dây",1.0,ONE_STEP_MISSING,"Mới đổi đơn vị xong thì dừng, quên chia cho 50."
+S096,P10,Vũ Ngọc Linh,5A2,"Đổi 4 m ra cm là: 4 x 100 = 400 (cm)
+Vậy cuộn dây dài 400 cm.",1.0,ONE_STEP_MISSING,Thiếu bước chia tìm số đoạn.
+S097,P10,Bùi Đức Mạnh,5A2,Đáp số: 8 đoạn dây,0.5,CORRECT_BY_CHANCE,Chỉ ghi đáp số.
+S098,P10,Hoàng Thảo Vy,5A2,"Ta lấy 4 + 4 = 8 (đoạn)
+Đáp số: 8 đoạn dây",0.5,CORRECT_BY_CHANCE,Trùng đáp số 8 nhưng phép tính sai bản chất.
+S099,P10,Ngô Tuấn Kiệt,5A2,"Số đoạn dây cắt được là: 4 x 50 = 200 (đoạn)
+Đáp số: 200 đoạn dây",0.0,SEMANTIC_ERROR,Lỗi kinh điển Hình 10 bài báo gốc: quên đổi đơn vị và nhân ngược.
+S100,P10,Đặng Hải Yến,5A2,"Số đoạn dây là: 50 - 4 = 46 (đoạn)
+Đáp số: 46 đoạn dây",0.0,SEMANTIC_ERROR,Trừ hai đại lượng khác đơn vị.
+S101,P11,Lý Minh Khôi,8A1,"Ta có phương trình: 5x - 7 = 2x + 8
+Chuyển vế và thu gọn ta được: 3x = 15
+Chia cả hai vế cho 3 ta được: x = 5
+Vậy nghiệm phương trình là x = 5.",2.0,CORRECT,Chuyển vế đổi dấu và giải đúng.
+S102,P11,Phan Khánh Chi,8A1,"Ta có: 5x - 7 = 2x + 8
+Chuyển ẩn sang trái: 5x - 2x = 8 + 7
+Thu gọn: 3x = 15
+Chia 3: x = 5
+Vậy x = 5.",2.0,CORRECT,Đầy đủ từng bước biến đổi tương đương.
+S103,P11,Võ Nhật Minh,8A1,"Ta có: 5x - 7 = 2x + 8
+Chuyển vế: 3x = 1
+Chia hai vế cho 3: x = 0.33
+Vậy x = 0.33.",0.0,CALCULATOR_ERROR,Chuyển -7 sang phải nhưng không đổi dấu (8 - 7 = 1).
+S104,P11,Trịnh Bảo Ngọc,8A1,"Ta có: 5x - 7 = 2x + 8
+Chuyển vế thu gọn: 3x = 15
+Chia hai vế cho 3: x = 4
+Vậy x = 4.",1.0,CALCULATOR_ERROR,Chuyển vế đúng (3x=15) nhưng chia nhầm 15:3 = 4.
+S105,P11,Dương Quang Huy,8A1,"Ta có: 5x - 7 = 2x + 8
+Chuyển vế và thu gọn ta được: 3x = 15
+Vậy 3x = 15.",1.0,ONE_STEP_MISSING,Thu gọn đúng 3x = 15 nhưng quên chia 3.
+S106,P11,Mai Phương Thảo,8A1,"Ta có: 5x - 7 = 2x + 8
+Chuyển vế: 7x = 15
+Vậy x = 15/7.",0.0,CALCULATOR_ERROR,Chuyển 2x sang trái quên đổi dấu nên thành 7x.
+S107,P11,Tô Anh Quân,8A1,Vậy x = 5.,0.5,CORRECT_BY_CHANCE,Chỉ ghi nghiệm cuối.
+S108,P11,Đinh Ngọc Hân,8A1,Nhẩm nhanh ra đáp số x = 5.,0.5,CORRECT_BY_CHANCE,Thiếu bước biến đổi đại số.
+S109,P11,Nguyễn Minh Anh,8A1,"Ta lấy 8 + 7 + 5 + 2 = 22
+Vậy x = 22.",0.0,SEMANTIC_ERROR,"Cộng tất cả hệ số, không biết giải phương trình."
+S110,P11,Trần Gia Bảo,8A1,"Ta lấy 5 - 2 = 3
+Vậy x = 3.",0.0,SEMANTIC_ERROR,Bỏ qua hoàn toàn các hằng số tự do.
+S111,P12,Lê Hoàng Nam,9A1,"Gọi tuổi con là x, tuổi bố là 3x. Ta có phương trình: x + 3x = 48
+Thu gọn ta được: 4x = 48
+Chia hai vế cho 4 ta được: x = 12
+Vậy hiện nay con 12 tuổi.",2.0,CORRECT,Lập và giải phương trình chuẩn xác.
+S112,P12,Phạm Thu Hà,9A1,"Tổng số phần bằng nhau là: 1 + 3 = 4 (phần)
+Tuổi con hiện nay là: 48 : 4 = 12 (tuổi)
+Đáp số: 12 tuổi.",2.0,CORRECT,Cách giải khác hợp lệ (tổng-tỉ) ra đúng đáp số.
+S113,P12,Đỗ Quốc Khánh,9A1,"Lập phương trình: x + 3x = 48
+Thu gọn: 4x = 48
+Chia hai vế cho 4: x = 14
+Vậy con 14 tuổi.",1.0,CALCULATOR_ERROR,Lập phương trình đúng nhưng chia sai 48 : 4 = 14.
+S114,P12,Vũ Ngọc Linh,9A1,"Lập phương trình: x + 3x = 48
+Thu gọn: 3x = 48
+Chia hai vế cho 3: x = 16
+Vậy con 16 tuổi.",1.0,CALCULATOR_ERROR,Lập đúng x + 3x = 48 nhưng thu gọn sai thành 3x = 48.
+S115,P12,Bùi Đức Mạnh,9A1,"Gọi tuổi con là x, tuổi bố là 3x.
+Ta lập được phương trình: x + 3x = 48
+Thu gọn: 4x = 48.",1.0,ONE_STEP_MISSING,"Mới lập và thu gọn đến 4x = 48, chưa tìm ra x."
+S116,P12,Hoàng Thảo Vy,9A1,Ta có phương trình tuổi hai bố con là: 4x = 48.,1.0,ONE_STEP_MISSING,Thiếu bước chia 4 tìm nghiệm.
+S117,P12,Ngô Tuấn Kiệt,9A1,Vậy hiện nay con 12 tuổi.,0.5,CORRECT_BY_CHANCE,Chỉ ghi đáp số cuối.
+S118,P12,Đặng Hải Yến,9A1,"Ta lấy 48 : 4 = 12 (tuổi)
+Đáp số: 12 tuổi",0.5,CORRECT_BY_CHANCE,Không giải thích vì sao chia 4 (thiếu bước lập phương trình hoặc tổng số phần).
+S119,P12,Lý Minh Khôi,9A1,"Tuổi con là: 48 : 3 = 16 (tuổi)
+Đáp số: 16 tuổi",0.0,SEMANTIC_ERROR,Nhầm tổng tuổi hai bố con thành tuổi bố.
+S120,P12,Phan Khánh Chi,9A1,"Tuổi con là: 48 - 3 = 45 (tuổi)
+Đáp số: 45 tuổi",0.0,SEMANTIC_ERROR,Hiểu sai gấp 3 lần thành hơn 3 tuổi.

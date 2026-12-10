@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verified-CoT AI Suite | Chấm bài Toán Tự luận, Gia sư Socratic & AI Lab</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">Σ</div>
+        <div>
+          <div class="brand-title">Verified-CoT AI</div>
+          <div class="brand-sub">Auto-Grader · Tutor · AI Lab</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="grader">
+          <span class="nav-icon">✏️</span>
+          <span>Chấm bài &amp; OCR Guard</span>
+        </button>
+        <button class="nav-item" data-tab="tutor">
+          <span class="nav-icon">🎓</span>
+          <span>Gia sư Socratic (Học sinh)</span>
+        </button>
+        <button class="nav-item" data-tab="batch">
+          <span class="nav-icon">📋</span>
+          <span>Sổ điểm &amp; Nhập/Xuất</span>
+        </button>
+        <button class="nav-item" data-tab="analytics">
+          <span class="nav-icon">📊</span>
+          <span>EDA Dữ liệu &amp; Lỗi lớp</span>
+        </button>
+        <button class="nav-item" data-tab="benchmark">
+          <span class="nav-icon">🧪</span>
+          <span>AI Lab (4 Thí nghiệm)</span>
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <span class="nav-icon">⚙️</span>
+          <span>Cấu hình LLM &amp; Hệ thống</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-pill" id="sidebarEngineStatus">
+          <span class="dot dot-green"></span>
+          <span>Offline Symbolic Engine</span>
+        </div>
+        <div class="paper-ref-note">
+          Dataset: <strong>ViMath-CoT-120</strong><br />
+          Baseline: <strong>Wei et al. (NeurIPS 2022)</strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- TAB 1: STEP-BY-STEP GRADER + OCR GUARD -->
+      <section class="tab-panel active" id="tab-grader">
+        <header class="page-header">
+          <div>
+            <h1>Chấm bài Tự luận Toán từng bước (Verified-CoT + OCR Guard)</h1>
+            <p class="subtitle">
+              Kiểm chứng số học &amp; đại số bằng Python AST, phát hiện nghi ngờ đọc nhầm chữ viết tay (OCR Guard) và chấm điểm thành phần theo Rubric.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-outline" id="btnOpenNewProblem">+ Tạo đề &amp; Biểu điểm mới</button>
+          </div>
+        </header>
+
+        <div class="grader-grid">
+          <!-- Left: Problem + Student Submission -->
+          <div class="card">
+            <div class="card-header">
+              <h2>1. Đề bài &amp; Bài làm học sinh</h2>
+              <div class="badges-wrap" style="margin:0">
+                <span class="badge badge-indigo" id="problemGradeBadge">Lớp 4–5</span>
+                <span class="badge badge-slate" id="problemDiffBadge">Trung bình</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="problemSelect">Chọn đề toán (12 đề lớp 4–9):</label>
+              <select id="problemSelect" class="input"></select>
+            </div>
+
+            <div class="problem-box" id="problemDisplay">
+              <div class="problem-text" id="problemTextView"></div>
+              <div class="problem-meta">
+                <span>Đáp số chuẩn: <strong id="expectedAnswerView"></strong></span>
+                <span>Thang điểm: <strong id="maxScoreView"></strong></span>
+              </div>
+              <details class="rubric-details" open>
+                <summary>Biểu điểm thành phần (Rubric)</summary>
+                <ul class="rubric-preview-list" id="rubricPreviewList"></ul>
+              </details>
+            </div>
+
+            <div class="quick-samples">
+              <span class="quick-label">Nạp nhanh bài mẫu của đề này (10 tình huống thực tế):</span>
+              <div class="sample-chips" id="sampleChips"></div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="studentNameInput">Họ tên học sinh</label>
+                <input id="studentNameInput" class="input" type="text" placeholder="VD: Nguyễn Minh Anh" value="Nguyễn Minh Anh" />
+              </div>
+              <div class="form-group">
+                <label for="classNameInput">Lớp</label>
+                <input id="classNameInput" class="input" type="text" placeholder="VD: 5A1" value="5A1" />
+              </div>
+            </div>
+
+            <!-- Uploaded image preview side-by-side for Human-in-the-loop OCR check -->
+            <div id="ocrPreviewBox" class="ocr-preview-box hidden">
+              <div class="ocr-preview-head">
+                <strong>📷 Ảnh bài viết tay gốc (Đối chiếu với văn bản bên dưới)</strong>
+                <button class="btn btn-outline btn-sm" id="btnClearOcrImage">Đóng ảnh</button>
+              </div>
+              <img id="ocrPreviewImg" alt="Ảnh bài làm học sinh" />
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="studentSolutionInput">Bài làm tự luận (mỗi bước 1 dòng):</label>
+                <div class="mini-actions">
+                  <button type="button" class="ocr-upload-btn amber" id="btnSimulateOcrNoise" title="Giả lập 1 lỗi đọc nhầm chữ viết tay (VD: 7↔1, 3↔8, 5↔6) để kiểm thử OCR Guard">
+                    🧪 Giả lập chữ xấu
+                  </button>
+                  <label class="ocr-upload-btn" title="Tải ảnh bài làm (hỗ trợ đối chiếu ảnh + trích xuất OCR qua Gemini/OpenAI Vision)">
+                    📷 Tải ảnh bài làm
+                    <input type="file" id="ocrImageInput" accept="image/*" hidden />
+                  </label>
+                </div>
+              </div>
+              <textarea id="studentSolutionInput" class="textarea" rows="7" placeholder="Nhập từng bước giải của học sinh..."></textarea>
+            </div>
+
+            <div class="controls-bar">
+              <label class="checkbox-label">
+                <input type="checkbox" id="compareAllToggle" checked />
+                <span>So sánh 3 phương pháp (Direct vs Vanilla CoT vs Verified-CoT)</span>
+              </label>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btnGradeNow">⚡ Chấm bài với Verified-CoT</button>
+              <button class="btn btn-secondary" id="btnGradeAndSave">💾 Chấm &amp; Lưu Sổ điểm</button>
+            </div>
+          </div>
+
+          <!-- Right: Grading Result & Human-in-the-loop Approval -->
+          <div class="card">
+            <div class="card-header">
+              <h2>2. Kết quả kiểm chứng &amp; Duyệt điểm</h2>
+              <span class="badge badge-slate" id="engineUsedBadge">Chưa chấm</span>
+            </div>
+
+            <div id="gradeEmptyState" class="empty-state">
+              <div class="empty-icon">🧮</div>
+              <p>Chọn bài mẫu bên trái hoặc nhập lời giải, sau đó bấm <strong>Chấm bài với Verified-CoT</strong> để xem phân tích từng bước.</p>
+            </div>
+
+            <div id="gradeResultPanel" class="hidden">
+              <!-- OCR Guard Alert Banner -->
+              <div id="ocrGuardBanner" class="ocr-guard-banner hidden"></div>
+
+              <!-- Score Hero -->
+              <div class="score-hero">
+                <div class="score-circle">
+                  <div class="score-value" id="resScoreValue">0.0</div>
+                  <div class="score-max" id="resMaxScore">/ 2.0 đ</div>
+                </div>
+                <div class="score-summary">
+                  <div class="badges-wrap">
+                    <span class="badge" id="resErrorBadge">Đúng hoàn toàn</span>
+                    <span class="badge badge-teal hidden" id="resAltMethodBadge">✓ Chấp nhận cách giải khác hợp lệ</span>
+                  </div>
+                  <div class="paper-tag" id="resPaperRef"></div>
+                  <div class="answer-compare" id="resAnswerCompare"></div>
+                </div>
+              </div>
+
+              <!-- Side-by-side comparison -->
+              <div id="comparisonSection" class="sub-block hidden">
+                <h3>So sánh 3 phương pháp (Đối chứng bài báo chuẩn)</h3>
+                <div class="compare-3-grid" id="compare3Grid"></div>
+              </div>
+
+              <!-- Step-by-step Symbolic Verification -->
+              <div class="sub-block">
+                <h3>Kiểm chứng từng bước bài làm (Python AST / Symbolic Verifier)</h3>
+                <div class="step-list" id="stepVerifyList"></div>
+              </div>
+
+              <!-- Rubric Breakdown -->
+              <div class="sub-block">
+                <h3>Chấm điểm thành phần theo Biểu điểm (Partial Credit)</h3>
+                <div class="rubric-score-list" id="rubricScoreList"></div>
+              </div>
+
+              <!-- Teacher Feedback + Human-in-the-Loop Approval -->
+              <div class="sub-block approval-box">
+                <h3>Nhận xét &amp; Giáo viên duyệt điểm (Human-in-the-Loop)</h3>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="teacherScoreInput">Điểm giáo viên chốt</label>
+                    <input id="teacherScoreInput" class="input" type="number" step="0.25" min="0" max="10" />
+                  </div>
+                  <div class="form-group">
+                    <label>Trạng thái lưu sổ điểm</label>
+                    <div class="approval-status" id="approvalStatusText">Chưa lưu vào sổ điểm</div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="teacherFeedbackInput">Nhận xét gửi học sinh (AI gợi ý, GV có thể sửa)</label>
+                  <textarea id="teacherFeedbackInput" class="textarea" rows="3"></textarea>
+                </div>
+                <button class="btn btn-success" id="btnApproveSubmission">✓ Duyệt điểm &amp; Lưu Sổ điểm</button>
+              </div>
+
+              <details class="cot-details">
+                <summary>Xem toàn bộ chuỗi suy luận CoT nội bộ</summary>
+                <pre class="cot-pre" id="cotReasoningPre"></pre>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SOCRATIC MATH TUTOR -->
+      <section class="tab-panel" id="tab-tutor">
+        <header class="page-header">
+          <div>
+            <h1>Gia sư Toán Socratic (Gợi mở từng bước — Không lộ đáp án)</h1>
+            <p class="subtitle">
+              Học sinh tự giải từng bước, hệ thống dùng bộ kiểm chứng Python AST để xác nhận đúng/sai và dẫn dắt bằng câu hỏi gợi mở theo phương pháp Socratic.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-outline" id="btnTutorReset">🔄 Bắt đầu lại bài này</button>
+          </div>
+        </header>
+
+        <div class="grader-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Bài tập luyện tập</h2>
+              <span class="badge badge-indigo" id="tutorProgressBadge">0% hoàn thành</span>
+            </div>
+            <div class="form-group">
+              <label for="tutorProblemSelect">Chọn bài toán:</label>
+              <select id="tutorProblemSelect" class="input"></select>
+            </div>
+            <div class="problem-box">
+              <div class="problem-text" id="tutorProblemText"></div>
+            </div>
+            <div class="sub-block" style="border:none; padding-top:0">
+              <h3>Tiến độ chinh phục từng bước</h3>
+              <div class="bar-track" style="height:12px; margin-bottom:12px">
+                <div class="bar-fill fill-green" id="tutorProgressBar" style="width:0%"></div>
+              </div>
+              <div id="tutorMilestones" class="milestone-list"></div>
+            </div>
+          </div>
+
+          <div class="card tutor-chat-card">
+            <div class="card-header">
+              <h2>Hội thoại với Gia sư AI</h2>
+              <span class="badge badge-teal">Verified-CoT Socratic Mode</span>
+            </div>
+            <div class="chat-feed" id="tutorChatFeed"></div>
+            <div class="chat-composer">
+              <textarea id="tutorInput" class="textarea" rows="2" placeholder="Nhập bước giải của em (VD: Tiền mua 5 bánh mì là: 5 x 12000 = 60000)..."></textarea>
+              <div class="btn-row mt-12">
+                <button class="btn btn-primary" id="btnTutorSend">Gửi bước giải ↵</button>
+                <button class="btn btn-outline" id="btnTutorHint">💡 Xin gợi ý (Không lộ đáp án)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CLASS BATCH GRADING & IMPORT/EXPORT -->
+      <section class="tab-panel" id="tab-batch">
+        <header class="page-header">
+          <div>
+            <h1>Sổ điểm &amp; Hệ thống Nhập/Xuất Dữ liệu lớp học</h1>
+            <p class="subtitle">Quản lý 120+ bài làm, nhập dữ liệu hàng loạt từ CSV/JSON, tự động chấm cả lớp và xuất bảng điểm chuẩn Excel.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-outline" id="btnOpenImportModal">⬆️ Nhập hàng loạt (CSV / JSON)</button>
+            <button class="btn btn-primary" id="btnBatchGradeAll">⚡ Chấm lại cả lớp</button>
+            <a class="btn btn-outline" id="btnExportCsv" href="/api/submissions/export-csv">⬇️ Xuất CSV</a>
+            <a class="btn btn-outline" id="btnExportJson" href="/api/submissions/export-json">⬇️ Xuất JSON</a>
+          </div>
+        </header>
+
+        <div class="card">
+          <div class="filter-bar">
+            <div class="filter-item">
+              <label for="batchProblemFilter">Đề:</label>
+              <select id="batchProblemFilter" class="input input-sm">
+                <option value="">Tất cả đề bài</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="batchClassFilter">Lớp:</label>
+              <select id="batchClassFilter" class="input input-sm">
+                <option value="">Tất cả lớp</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="batchErrorFilter">Loại lỗi:</label>
+              <select id="batchErrorFilter" class="input input-sm">
+                <option value="">Tất cả trạng thái</option>
+                <option value="CORRECT">Đúng hoàn toàn</option>
+                <option value="CALCULATOR_ERROR">Lỗi tính toán / đại số</option>
+                <option value="ONE_STEP_MISSING">Thiếu bước</option>
+                <option value="SYMBOL_MAPPING_ERROR">Gán nhầm số liệu</option>
+                <option value="CORRECT_BY_CHANCE">Đáp số đúng nhưng sai lập luận</option>
+                <option value="SEMANTIC_ERROR">Hiểu sai đề</option>
+              </select>
+            </div>
+            <div class="filter-stats" id="batchCountInfo"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Học sinh</th>
+                  <th>Lớp</th>
+                  <th>Đề bài</th>
+                  <th>Điểm AI</th>
+                  <th>Phân loại lỗi (D.1 / D.2)</th>
+                  <th>OCR Guard</th>
+                  <th>Điểm GV</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="batchTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BIG DATA EDA & CLASS ERROR ANALYTICS -->
+      <section class="tab-panel" id="tab-analytics">
+        <header class="page-header">
+          <div>
+            <h1>Phân tích Dữ liệu (EDA Pipeline) &amp; Thống kê lỗi lớp học</h1>
+            <p class="subtitle">Pipeline trích xuất 12 đặc trưng song song (Map-Reduce) trên bộ ViMath-CoT-120 kèm thống kê trực quan cho giáo viên.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary" id="btnRefreshAnalytics">🔄 Chạy lại EDA &amp; Cập nhật</button>
+          </div>
+        </header>
+
+        <div class="kpi-grid" id="analyticsKpiGrid"></div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Phân bố lỗi theo Khung phân loại Wei et al. (2022)</h2>
+            </div>
+            <div id="errorBarsChart" class="bar-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Phổ điểm &amp; Kết quả theo 6 Lớp học</h2>
+            </div>
+            <div id="scoreBucketsChart" class="bar-chart"></div>
+            <h3 class="mt-20">Thống kê theo từng lớp</h3>
+            <div class="table-wrap">
+              <table class="data-table compact">
+                <thead>
+                  <tr>
+                    <th>Lớp</th>
+                    <th>Số bài</th>
+                    <th>Điểm TB</th>
+                    <th>Đạt điểm tối đa</th>
+                  </tr>
+                </thead>
+                <tbody id="classStatsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDA Feature Correlation Table -->
+        <div class="card mt-20">
+          <div class="card-header">
+            <h2>Phân tích Đặc trưng &amp; Tương quan với Điểm chuẩn (Map-Reduce EDA Pipeline)</h2>
+            <span class="badge badge-indigo" id="edaPipelineBadge">Đang tải...</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact">
+              <thead>
+                <tr>
+                  <th>Đặc trưng (Feature)</th>
+                  <th>Ý nghĩa</th>
+                  <th>Trung bình (Mean)</th>
+                  <th>Độ lệch chuẩn (Std)</th>
+                  <th>Min / Max</th>
+                  <th>Tương quan với điểm (Pearson r)</th>
+                </tr>
+              </thead>
+              <tbody id="edaFeatureBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card mt-20">
+          <div class="card-header">
+            <h2>Danh sách bài có lỗi cần Giáo viên ưu tiên xem &amp; duyệt</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact">
+              <thead>
+                <tr>
+                  <th>Mã bài</th>
+                  <th>Học sinh</th>
+                  <th>Lớp</th>
+                  <th>Đề bài</th>
+                  <th>Điểm AI</th>
+                  <th>Loại lỗi phát hiện</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="needsReviewBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: AI LAB (4 QUANTITATIVE EXPERIMENTS) -->
+      <section class="tab-panel" id="tab-benchmark">
+        <header class="page-header">
+          <div>
+            <h1>Phòng Thí nghiệm AI &amp; NCKH (Trọn bộ 4 Thí nghiệm trên 120 mẫu)</h1>
+            <p class="subtitle">
+              Đánh giá định lượng toàn diện: (1) Main &amp; Ablation + Confusion Matrix 6×6, (2) Nhiễu chữ viết tay OCR 0–20%, (3) Phân tầng độ khó, (4) Đo độ trễ p50/p95 &amp; Throughput.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary" id="btnRunExperiments">▶ Chạy trọn bộ 4 Thí nghiệm</button>
+            <button class="btn btn-outline" id="btnCopyMarkdown" disabled>📋 Copy Bảng Markdown</button>
+            <a class="btn btn-outline" href="/api/experiments/export-json">⬇️ Xuất JSON Kết quả</a>
+          </div>
+        </header>
+
+        <div class="card" id="benchmarkContainer">
+          <div id="benchmarkEmpty" class="empty-state">
+            <div class="empty-icon">🧪</div>
+            <p>Bấm <strong>Chạy trọn bộ 4 Thí nghiệm</strong> để chạy trực tiếp toàn bộ thực nghiệm định lượng trên <strong>ViMath-CoT-120 (12 đề, 120 bài làm)</strong>.</p>
+          </div>
+
+          <div id="benchmarkResults" class="hidden">
+            <!-- EXP 1: Main & Ablation -->
+            <div class="exp-section">
+              <h2>Thí nghiệm 1: So sánh Baseline &amp; Ablation Study (5 chiến lược, n = 120)</h2>
+              <div class="bench-charts-grid mt-12">
+                <div class="mini-panel">
+                  <h3>Độ đồng thuận chấm điểm với Giáo viên (QWK ↑)</h3>
+                  <div id="benchQwkChart" class="bar-chart"></div>
+                </div>
+                <div class="mini-panel">
+                  <h3>Độ chính xác phân loại 6 nhóm lỗi (Macro-F1 % ↑)</h3>
+                  <div id="benchF1Chart" class="bar-chart"></div>
+                </div>
+              </div>
+
+              <div class="table-wrap mt-12">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Phương pháp</th>
+                      <th>Nhóm</th>
+                      <th>QWK ↑</th>
+                      <th>Pearson r ↑</th>
+                      <th>MAE ↓</th>
+                      <th>Đúng điểm (%) ↑</th>
+                      <th>Lệch ≤0.25 (%) ↑</th>
+                      <th>Error F1 (%) ↑</th>
+                    </tr>
+                  </thead>
+                  <tbody id="benchmarkSummaryBody"></tbody>
+                </table>
+              </div>
+
+              <!-- 6x6 Confusion Matrix Heatmap -->
+              <h3 class="mt-20">Ma trận nhầm lẫn 6×6 (Confusion Matrix — Verified-CoT trên 6 nhóm lỗi D.1/D.2)</h3>
+              <div class="table-wrap mt-12" id="confusionMatrixWrap"></div>
+            </div>
+
+            <!-- EXP 2: OCR Robustness -->
+            <div class="exp-section mt-20">
+              <h2>Thí nghiệm 2: Độ vững trước nhiễu chữ viết tay OCR (0% → 20%) &amp; Hiệu quả OCR Guard</h2>
+              <div class="table-wrap mt-12">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Mức nhiễu chữ viết tay</th>
+                      <th>Số mẫu bị biến dạng</th>
+                      <th>Direct QWK</th>
+                      <th>Vanilla CoT QWK</th>
+                      <th>Verified-CoT QWK</th>
+                      <th>Verified-CoT MAE</th>
+                      <th>OCR Guard phát hiện (%) ↑</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ocrRobustnessBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- EXP 3: Difficulty Stratification -->
+            <div class="exp-section mt-20">
+              <h2>Thí nghiệm 3: Phân tầng theo độ khó bài toán (Tương tự Bảng 3 Wei et al., 2022)</h2>
+              <div class="table-wrap mt-12">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Nhóm độ khó bài toán</th>
+                      <th>Số mẫu</th>
+                      <th>Direct QWK</th>
+                      <th>Vanilla CoT QWK</th>
+                      <th>Verified-CoT QWK ↑</th>
+                      <th>Verified-CoT Exact (%) ↑</th>
+                      <th>Verified-CoT Error F1 (%) ↑</th>
+                    </tr>
+                  </thead>
+                  <tbody id="diffStratBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- EXP 4: System Performance -->
+            <div class="exp-section mt-20">
+              <h2>Thí nghiệm 4: Đo hiệu năng &amp; Khả năng chịu tải Hệ thống (Latency &amp; Throughput)</h2>
+              <div class="table-wrap mt-12">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Chiến lược</th>
+                      <th>Tổng thời gian 120 bài</th>
+                      <th>Trung bình (ms)</th>
+                      <th>p50 (ms)</th>
+                      <th>p95 (ms)</th>
+                      <th>p99 (ms)</th>
+                      <th>Thông lượng (bài/giây) ↑</th>
+                    </tr>
+                  </thead>
+                  <tbody id="perfBenchBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <details class="mt-20">
+              <summary class="summary-title">Xem đối chiếu chi tiết 120 mẫu (Ground Truth vs 3 phương pháp)</summary>
+              <div class="table-wrap mt-12">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Mã</th>
+                      <th>Đề</th>
+                      <th>Ground Truth</th>
+                      <th>Direct</th>
+                      <th>Vanilla CoT</th>
+                      <th>Verified-CoT (Đề xuất)</th>
+                      <th>Ghi chú mẫu</th>
+                    </tr>
+                  </thead>
+                  <tbody id="benchmarkCasesBody"></tbody>
+                </table>
+              </div>
+            </details>
+
+            <details class="mt-12">
+              <summary class="summary-title">Bảng Markdown kết quả thí nghiệm</summary>
+              <pre class="cot-pre" id="benchmarkMarkdownPre"></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: LLM SETTINGS & SYSTEM INFO -->
+      <section class="tab-panel" id="tab-settings">
+        <header class="page-header">
+          <div>
+            <h1>Cấu hình Mô hình AI (LLM) &amp; Thông tin Hệ thống</h1>
+            <p class="subtitle">Chuyển đổi linh hoạt giữa chế độ Offline 0 đồng, Ollama Local miễn phí, Gemini API hoặc OpenAI / Groq / OpenRouter.</p>
+          </div>
+        </header>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Cấu hình Engine chấm bài</h2>
+            </div>
+
+            <div class="form-group">
+              <label for="cfgProvider">Chế độ chạy LLM</label>
+              <select id="cfgProvider" class="input">
+                <option value="builtin">Built-in Verified Symbolic Engine (Offline — 0đ, chạy ngay)</option>
+                <option value="ollama">Ollama Local LLM (Miễn phí — Qwen2.5 / Llama3.1)</option>
+                <option value="gemini">Google Gemini API (Hỗ trợ cả OCR ảnh bài làm)</option>
+                <option value="openai_compat">OpenAI / Groq / OpenRouter / LM Studio</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cfgModel">Tên mô hình (Model)</label>
+              <input id="cfgModel" class="input" type="text" placeholder="VD: qwen2.5:7b, gemini-2.0-flash, gpt-4o-mini" />
+            </div>
+
+            <div class="form-group" id="cfgBaseUrlGroup">
+              <label for="cfgBaseUrl">Base URL</label>
+              <input id="cfgBaseUrl" class="input" type="text" placeholder="http://localhost:11434 hoặc https://api.openai.com/v1" />
+            </div>
+
+            <div class="form-group" id="cfgApiKeyGroup">
+              <label for="cfgApiKey">API Key (chỉ giữ trong RAM phiên chạy)</label>
+              <input id="cfgApiKey" class="input" type="password" placeholder="Dán API Key nếu dùng Gemini/OpenAI/Groq" />
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btnSaveConfig">💾 Lưu cấu hình</button>
+              <button class="btn btn-outline" id="btnTestConfig">🔌 Kiểm tra kết nối</button>
+            </div>
+
+            <div id="configTestResult" class="notice-box hidden"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Kiến trúc Module Sản phẩm</h2>
+            </div>
+            <ul class="arch-list">
+              <li><strong>backend/math_verifier.py:</strong> Bộ kiểm chứng biểu thức số học &amp; phương trình bậc 1–2 an toàn bằng Python AST + phát hiện lỗi dây chuyền đa bước (ECF).</li>
+              <li><strong>backend/ocr_guard.py:</strong> Phân tích rủi ro chữ viết tay xấu, tìm lỗi nhầm lẫn hình thái chữ số (<code>1↔7, 3↔8, 5↔6, 0↔8</code>) và chặn chấm tự động khi ảnh quá mờ.</li>
+              <li><strong>backend/grader.py:</strong> Lõi chấm bài 5 chiến lược (<code>direct</code>, <code>vanilla_cot</code>, <code>verified_cot</code>, 2 Ablations), đối chiếu Rubric 1-1 &amp; chấp nhận cách giải khác hợp lệ.</li>
+              <li><strong>backend/tutor.py:</strong> Gia sư Toán Socratic kiểm chứng từng bước học sinh làm và đưa gợi ý bậc thang mà không lộ đáp án.</li>
+              <li><strong>eval/bigdata_pipeline.py:</strong> Pipeline Map-Reduce phân vùng song song trích xuất 12 đặc trưng &amp; phân tích tương quan (EDA).</li>
+              <li><strong>eval/experiments_suite.py:</strong> Suite 4 thí nghiệm định lượng (QWK, Pearson r, MAE, Macro-F1, Confusion Matrix 6×6, OCR Noise 0–20%, Throughput p50/p95).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: CREATE NEW PROBLEM + AUTO RUBRIC -->
+  <div class="modal-backdrop hidden" id="newProblemModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Tạo Đề toán &amp; Biểu điểm (Rubric) mới</h2>
+        <button class="modal-close" id="btnCloseModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="npTitle">Tên đề bài *</label>
+            <input id="npTitle" class="input" type="text" placeholder="VD: Toán chuyển động lớp 5" />
+          </div>
+          <div class="form-group">
+            <label for="npGrade">Khối lớp</label>
+            <input id="npGrade" class="input" type="text" value="Lớp 5–8" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="npProblemText">Nội dung đề toán *</label>
+          <textarea id="npProblemText" class="textarea" rows="3" placeholder="Nhập đề toán tự luận..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="npRefSolution">Lời giải chuẩn (mỗi bước 1 dòng — để tự gợi ý biểu điểm)</label>
+          <textarea id="npRefSolution" class="textarea" rows="4" placeholder="VD:&#10;Số vở An mua là: 5 x 8000 = 40000 (đồng)&#10;Số tiền còn lại là: 50000 - 40000 = 10000 (đồng)"></textarea>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="npExpectedAnswer">Đáp số chuẩn (số)</label>
+            <input id="npExpectedAnswer" class="input" type="number" step="any" placeholder="VD: 10000" />
+          </div>
+          <div class="form-group">
+            <label for="npMaxScore">Thang điểm tối đa</label>
+            <input id="npMaxScore" class="input" type="number" step="0.5" value="2.0" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-outline" id="btnSuggestRubric">✨ Tự động gợi ý Biểu điểm từ Lời giải chuẩn</button>
+        </div>
+        <div id="npRubricPreview" class="mt-12"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btnCancelModal">Hủy</button>
+        <button class="btn btn-primary" id="btnCreateProblem">Tạo đề bài</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BATCH IMPORT CSV / JSON -->
+  <div class="modal-backdrop hidden" id="importModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Nhập bài làm hàng loạt (CSV / JSON) &amp; Tự động chấm</h2>
+        <button class="modal-close" id="btnCloseImportModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="importFormat">Định dạng dữ liệu</label>
+            <select id="importFormat" class="input">
+              <option value="csv">CSV (problem_id,student_name,class_name,student_solution)</option>
+              <option value="json">JSON Array</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Hoặc chọn file từ máy tính</label>
+            <input type="file" id="importFileInput" accept=".csv,.json,.txt" class="input" />
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom:10px">
+          <button type="button" class="btn btn-outline btn-sm" id="btnFillSampleImport">✨ Nạp nhanh 3 bài mẫu CSV để test</button>
+        </div>
+        <div class="form-group">
+          <label for="importContentText">Nội dung dữ liệu nhập:</label>
+          <textarea id="importContentText" class="textarea" rows="8" placeholder="problem_id,student_name,class_name,student_solution&#10;P3,Nguyễn Văn Tèo,5A3,&quot;Số bông hoa là: 3 x 25 = 75 (bông)&#10;Tổng số gai là: 75 x 8 = 600 (cái gai)&quot;"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btnCancelImportModal">Hủy</button>
+        <button class="btn btn-primary" id="btnRunImport">⬆️ Nhập &amp; Chấm tự động</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

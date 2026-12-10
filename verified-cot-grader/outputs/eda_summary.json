@@ -1,0 +1,243 @@
+{
+  "pipeline": {
+    "engine": "Partitioned Map-Reduce Python Pipeline (Spark-Schema Compatible)",
+    "partitions": 4,
+    "source_file": "vimath_cot_120.jsonl",
+    "total_records": 120,
+    "num_features": 12,
+    "processing_time_ms": 54.6,
+    "throughput_rec_per_sec": 2197.8
+  },
+  "target_summary": {
+    "mean_score": 0.944,
+    "std_score": 0.728,
+    "min_score": 0.0,
+    "max_score": 2.0
+  },
+  "by_error_class": [
+    {
+      "group": "CALCULATOR_ERROR",
+      "count": 26,
+      "percent": 21.7,
+      "avg_score": 1.231
+    },
+    {
+      "group": "CORRECT",
+      "count": 24,
+      "percent": 20.0,
+      "avg_score": 2.0
+    },
+    {
+      "group": "CORRECT_BY_CHANCE",
+      "count": 24,
+      "percent": 20.0,
+      "avg_score": 0.5
+    },
+    {
+      "group": "ONE_STEP_MISSING",
+      "count": 16,
+      "percent": 13.3,
+      "avg_score": 1.109
+    },
+    {
+      "group": "SEMANTIC_ERROR",
+      "count": 24,
+      "percent": 20.0,
+      "avg_score": 0.0
+    },
+    {
+      "group": "SYMBOL_MAPPING_ERROR",
+      "count": 6,
+      "percent": 5.0,
+      "avg_score": 0.583
+    }
+  ],
+  "by_difficulty": [
+    {
+      "group": "easy",
+      "count": 30,
+      "percent": 25.0,
+      "avg_score": 0.975
+    },
+    {
+      "group": "hard",
+      "count": 30,
+      "percent": 25.0,
+      "avg_score": 0.8
+    },
+    {
+      "group": "medium",
+      "count": 60,
+      "percent": 50.0,
+      "avg_score": 1.0
+    }
+  ],
+  "by_grade": [
+    {
+      "group": "Lớp 4–5",
+      "count": 30,
+      "percent": 25.0,
+      "avg_score": 0.975
+    },
+    {
+      "group": "Lớp 5–6",
+      "count": 40,
+      "percent": 33.3,
+      "avg_score": 0.988
+    },
+    {
+      "group": "Lớp 5–7",
+      "count": 10,
+      "percent": 8.3,
+      "avg_score": 1.0
+    },
+    {
+      "group": "Lớp 6–7",
+      "count": 10,
+      "percent": 8.3,
+      "avg_score": 1.05
+    },
+    {
+      "group": "Lớp 8",
+      "count": 10,
+      "percent": 8.3,
+      "avg_score": 0.7
+    },
+    {
+      "group": "Lớp 8–9",
+      "count": 20,
+      "percent": 16.7,
+      "avg_score": 0.85
+    }
+  ],
+  "by_class": [
+    {
+      "group": "5A1",
+      "count": 25,
+      "percent": 20.8,
+      "avg_score": 1.14
+    },
+    {
+      "group": "5A2",
+      "count": 25,
+      "percent": 20.8,
+      "avg_score": 0.83
+    },
+    {
+      "group": "6A1",
+      "count": 20,
+      "percent": 16.7,
+      "avg_score": 0.975
+    },
+    {
+      "group": "7A1",
+      "count": 20,
+      "percent": 16.7,
+      "avg_score": 1.025
+    },
+    {
+      "group": "8A1",
+      "count": 20,
+      "percent": 16.7,
+      "avg_score": 0.75
+    },
+    {
+      "group": "9A1",
+      "count": 10,
+      "percent": 8.3,
+      "avg_score": 0.9
+    }
+  ],
+  "feature_stats": [
+    {
+      "feature": "char_len",
+      "label": "Độ dài ký tự",
+      "mean": 97.4,
+      "std": 55.491,
+      "min": 10.0,
+      "max": 262.0,
+      "corr_with_score": 0.7038
+    },
+    {
+      "feature": "word_count",
+      "label": "Số từ",
+      "mean": 25.867,
+      "std": 13.509,
+      "min": 4.0,
+      "max": 61.0,
+      "corr_with_score": 0.7314
+    },
+    {
+      "feature": "step_count",
+      "label": "Số bước lập luận",
+      "mean": 2.817,
+      "std": 1.08,
+      "min": 1.0,
+      "max": 5.0,
+      "corr_with_score": 0.6442
+    },
+    {
+      "feature": "equation_count",
+      "label": "Số biểu thức / phương trình",
+      "mean": 1.983,
+      "std": 1.14,
+      "min": 0.0,
+      "max": 5.0,
+      "corr_with_score": 0.5764
+    },
+    {
+      "feature": "valid_eq_ratio",
+      "label": "Tỉ lệ biểu thức hợp lệ",
+      "mean": 0.811,
+      "std": 0.322,
+      "min": 0.0,
+      "max": 1.0,
+      "corr_with_score": 0.1074
+    },
+    {
+      "feature": "calc_error_count",
+      "label": "Số lỗi tính toán",
+      "mean": 0.15,
+      "std": 0.357,
+      "min": 0.0,
+      "max": 1.0,
+      "corr_with_score": 0.3211
+    },
+    {
+      "feature": "algebra_error_count",
+      "label": "Số lỗi đại số",
+      "mean": 0.133,
+      "std": 0.531,
+      "min": 0.0,
+      "max": 3.0,
+      "corr_with_score": -0.153
+    },
+    {
+      "feature": "ecf_count",
+      "label": "Số bước lỗi dây chuyền (ECF)",
+      "mean": 0.108,
+      "std": 0.404,
+      "min": 0.0,
+      "max": 2.0,
+      "corr_with_score": 0.1412
+    },
+    {
+      "feature": "answer_matches_expected",
+      "label": "Khớp đáp số cuối (0/1)",
+      "mean": 0.4,
+      "std": 0.49,
+      "min": 0.0,
+      "max": 1.0,
+      "corr_with_score": 0.3436
+    },
+    {
+      "feature": "difficulty_level",
+      "label": "Mức độ khó (1-3)",
+      "mean": 2.0,
+      "std": 0.707,
+      "min": 1.0,
+      "max": 3.0,
+      "corr_with_score": -0.085
+    }
+  ]
+}

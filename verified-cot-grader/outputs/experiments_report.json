@@ -1,0 +1,5112 @@
+{
+  "metadata": {
+    "name": "ViMath-CoT-120",
+    "version": "2.0",
+    "description": "Bộ dữ liệu chuẩn 120 bài làm tự luận Toán lớp 4–9 tiếng Việt (12 đề toán, 6 lớp học, 6 nhóm lỗi theo Phụ lục D.1 & D.2 của Wei et al., NeurIPS 2022).",
+    "num_problems": 12,
+    "num_submissions": 120,
+    "max_score_scale": 2.0,
+    "error_classes": [
+      "CORRECT",
+      "CORRECT_BY_CHANCE",
+      "CALCULATOR_ERROR",
+      "SYMBOL_MAPPING_ERROR",
+      "ONE_STEP_MISSING",
+      "SEMANTIC_ERROR"
+    ]
+  },
+  "exp1_main_and_ablation": {
+    "metadata": {
+      "name": "ViMath-CoT-120",
+      "version": "2.0",
+      "description": "Bộ dữ liệu chuẩn 120 bài làm tự luận Toán lớp 4–9 tiếng Việt (12 đề toán, 6 lớp học, 6 nhóm lỗi theo Phụ lục D.1 & D.2 của Wei et al., NeurIPS 2022).",
+      "num_problems": 12,
+      "num_submissions": 120,
+      "max_score_scale": 2.0,
+      "error_classes": [
+        "CORRECT",
+        "CORRECT_BY_CHANCE",
+        "CALCULATOR_ERROR",
+        "SYMBOL_MAPPING_ERROR",
+        "ONE_STEP_MISSING",
+        "SEMANTIC_ERROR"
+      ]
+    },
+    "use_external_llm": false,
+    "summary": [
+      {
+        "id": "direct",
+        "name": "Direct Prompting (Baseline 1)",
+        "group": "Baseline",
+        "description": "Chấm điểm trực tiếp từ đề và đáp số cuối, không suy luận trung gian (Standard Prompting).",
+        "metrics": {
+          "n_samples": 120,
+          "qwk": 0.3971,
+          "pearson_r": 0.402,
+          "mae": 0.6354,
+          "rmse": 0.8621,
+          "exact_acc": 36.67,
+          "within_025_acc": 38.33,
+          "error_acc": 40.0,
+          "error_macro_f1": 19.44,
+          "per_class_error": {
+            "CALCULATOR_ERROR": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 26
+            },
+            "CORRECT": {
+              "precision": 50.0,
+              "recall": 100.0,
+              "f1": 66.7,
+              "support": 24
+            },
+            "CORRECT_BY_CHANCE": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 24
+            },
+            "ONE_STEP_MISSING": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 16
+            },
+            "SEMANTIC_ERROR": {
+              "precision": 33.3,
+              "recall": 100.0,
+              "f1": 50.0,
+              "support": 24
+            },
+            "SYMBOL_MAPPING_ERROR": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 6
+            }
+          },
+          "avg_latency_ms": 0.01
+        }
+      },
+      {
+        "id": "vanilla_cot",
+        "name": "Vanilla CoT (Baseline 2 — Wei et al.)",
+        "group": "Baseline",
+        "description": "Suy luận từng bước bằng ngôn ngữ tự nhiên nhưng không có bộ kiểm chứng toán học.",
+        "metrics": {
+          "n_samples": 120,
+          "qwk": 0.3974,
+          "pearson_r": 0.5045,
+          "mae": 0.5312,
+          "rmse": 0.7285,
+          "exact_acc": 32.5,
+          "within_025_acc": 43.33,
+          "error_acc": 55.83,
+          "error_macro_f1": 41.31,
+          "per_class_error": {
+            "CALCULATOR_ERROR": {
+              "precision": 46.4,
+              "recall": 100.0,
+              "f1": 63.4,
+              "support": 26
+            },
+            "CORRECT": {
+              "precision": 64.9,
+              "recall": 100.0,
+              "f1": 78.7,
+              "support": 24
+            },
+            "CORRECT_BY_CHANCE": {
+              "precision": 100.0,
+              "recall": 45.8,
+              "f1": 62.9,
+              "support": 24
+            },
+            "ONE_STEP_MISSING": {
+              "precision": 23.1,
+              "recall": 18.8,
+              "f1": 20.7,
+              "support": 16
+            },
+            "SEMANTIC_ERROR": {
+              "precision": 100.0,
+              "recall": 12.5,
+              "f1": 22.2,
+              "support": 24
+            },
+            "SYMBOL_MAPPING_ERROR": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 6
+            }
+          },
+          "avg_latency_ms": 0.17
+        }
+      },
+      {
+        "id": "ablation_cot_after_score",
+        "name": "Ablation: Reasoning After Score",
+        "group": "Ablation",
+        "description": "Cho điểm trước rồi giải thích sau (mô phỏng Mục 3.3, Hình 5 bài báo gốc).",
+        "metrics": {
+          "n_samples": 120,
+          "qwk": 0.3971,
+          "pearson_r": 0.402,
+          "mae": 0.6354,
+          "rmse": 0.8621,
+          "exact_acc": 36.67,
+          "within_025_acc": 38.33,
+          "error_acc": 40.0,
+          "error_macro_f1": 19.44,
+          "per_class_error": {
+            "CALCULATOR_ERROR": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 26
+            },
+            "CORRECT": {
+              "precision": 50.0,
+              "recall": 100.0,
+              "f1": 66.7,
+              "support": 24
+            },
+            "CORRECT_BY_CHANCE": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 24
+            },
+            "ONE_STEP_MISSING": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 16
+            },
+            "SEMANTIC_ERROR": {
+              "precision": 33.3,
+              "recall": 100.0,
+              "f1": 50.0,
+              "support": 24
+            },
+            "SYMBOL_MAPPING_ERROR": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 6
+            }
+          },
+          "avg_latency_ms": 0.01
+        }
+      },
+      {
+        "id": "ablation_no_verifier",
+        "name": "Ablation: Verified-CoT (không Verifier)",
+        "group": "Ablation",
+        "description": "Giữ đối chiếu biểu điểm từng bước nhưng tắt bộ kiểm chứng phép tính Python/AST.",
+        "metrics": {
+          "n_samples": 120,
+          "qwk": 0.9531,
+          "pearson_r": 0.9582,
+          "mae": 0.075,
+          "rmse": 0.2305,
+          "exact_acc": 85.0,
+          "within_025_acc": 92.5,
+          "error_acc": 76.67,
+          "error_macro_f1": 73.66,
+          "per_class_error": {
+            "CALCULATOR_ERROR": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 26
+            },
+            "CORRECT": {
+              "precision": 96.0,
+              "recall": 100.0,
+              "f1": 98.0,
+              "support": 24
+            },
+            "CORRECT_BY_CHANCE": {
+              "precision": 100.0,
+              "recall": 95.8,
+              "f1": 97.9,
+              "support": 24
+            },
+            "ONE_STEP_MISSING": {
+              "precision": 47.1,
+              "recall": 100.0,
+              "f1": 64.0,
+              "support": 16
+            },
+            "SEMANTIC_ERROR": {
+              "precision": 71.9,
+              "recall": 95.8,
+              "f1": 82.1,
+              "support": 24
+            },
+            "SYMBOL_MAPPING_ERROR": {
+              "precision": 100.0,
+              "recall": 100.0,
+              "f1": 100.0,
+              "support": 6
+            }
+          },
+          "avg_latency_ms": 0.28
+        }
+      },
+      {
+        "id": "verified_cot",
+        "name": "Verified-CoT (Đề xuất)",
+        "group": "Proposed",
+        "description": "Phân rã biểu điểm + Kiểm chứng biểu thức số học & đại số + Phát hiện lỗi dây chuyền & phân loại lỗi D.1/D.2.",
+        "metrics": {
+          "n_samples": 120,
+          "qwk": 0.9775,
+          "pearson_r": 0.9779,
+          "mae": 0.0208,
+          "rmse": 0.1548,
+          "exact_acc": 97.5,
+          "within_025_acc": 98.33,
+          "error_acc": 98.33,
+          "error_macro_f1": 98.45,
+          "per_class_error": {
+            "CALCULATOR_ERROR": {
+              "precision": 100.0,
+              "recall": 100.0,
+              "f1": 100.0,
+              "support": 26
+            },
+            "CORRECT": {
+              "precision": 96.0,
+              "recall": 100.0,
+              "f1": 98.0,
+              "support": 24
+            },
+            "CORRECT_BY_CHANCE": {
+              "precision": 100.0,
+              "recall": 95.8,
+              "f1": 97.9,
+              "support": 24
+            },
+            "ONE_STEP_MISSING": {
+              "precision": 94.1,
+              "recall": 100.0,
+              "f1": 97.0,
+              "support": 16
+            },
+            "SEMANTIC_ERROR": {
+              "precision": 100.0,
+              "recall": 95.8,
+              "f1": 97.9,
+              "support": 24
+            },
+            "SYMBOL_MAPPING_ERROR": {
+              "precision": 100.0,
+              "recall": 100.0,
+              "f1": 100.0,
+              "support": 6
+            }
+          },
+          "avg_latency_ms": 0.28
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "S001",
+        "problem_id": "P1",
+        "problem_title": "Toán lời văn nhiều bước: Cửa hàng bánh (Lớp 4–5)",
+        "student_name": "Nguyễn Minh Anh",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Lời giải chuẩn, chính xác từng bước.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S002",
+        "problem_id": "P1",
+        "problem_title": "Toán lời văn nhiều bước: Cửa hàng bánh (Lớp 4–5)",
+        "student_name": "Trần Gia Bảo",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Cách giải khác hợp lệ (trừ lần lượt).",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S003",
+        "problem_id": "P1",
+        "problem_title": "Toán lời văn nhiều bước: Cửa hàng bánh (Lớp 4–5)",
+        "student_name": "Lê Hoàng Nam",
+        "ground_truth_score": 1.25,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Sai tính toán bước 1 (5x12000=50000), bước 2-3 đúng theo lỗi dây chuyền (ECF).",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.25
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.75
+          },
+          "verified_cot": {
+            "score": 1.25,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S004",
+        "problem_id": "P1",
+        "problem_title": "Toán lời văn nhiều bước: Cửa hàng bánh (Lớp 4–5)",
+        "student_name": "Phạm Thu Hà",
+        "ground_truth_score": 1.75,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Đúng bước 1-2, sai phép trừ cuối (100000 - 65000 = 45000).",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.25
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.75
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.25
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.25
+          },
+          "verified_cot": {
+            "score": 1.75,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S005",
+        "problem_id": "P1",
+        "problem_title": "Toán lời văn nhiều bước: Cửa hàng bánh (Lớp 4–5)",
+        "student_name": "Đỗ Quốc Khánh",
+        "ground_truth_score": 1.25,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Làm đúng 2 bước đầu nhưng quên bước trừ để tìm tiền còn lại.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.25
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "ablation_no_verifier": {
+            "score": 1.25,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.25,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S006",
+        "problem_id": "P1",
+        "problem_title": "Toán lời văn nhiều bước: Cửa hàng bánh (Lớp 4–5)",
+        "student_name": "Vũ Ngọc Linh",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "SYMBOL_MAPPING_ERROR",
+        "note": "Gán nhầm giá sữa 5000 thành giá bánh 12000.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "SYMBOL_MAPPING_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "SYMBOL_MAPPING_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S007",
+        "problem_id": "P1",
+        "problem_title": "Toán lời văn nhiều bước: Cửa hàng bánh (Lớp 4–5)",
+        "student_name": "Bùi Đức Mạnh",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Chỉ ghi đáp số cuối, không có lập luận trung gian.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S008",
+        "problem_id": "P1",
+        "problem_title": "Toán lời văn nhiều bước: Cửa hàng bánh (Lớp 4–5)",
+        "student_name": "Hoàng Thảo Vy",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Tự nhiên xuất hiện số 65000 không chứng minh từ dữ kiện đề.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S009",
+        "problem_id": "P1",
+        "problem_title": "Toán lời văn nhiều bước: Cửa hàng bánh (Lớp 4–5)",
+        "student_name": "Ngô Tuấn Kiệt",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Cộng dồn tiền thay vì nhân số lượng và trừ chi tiêu.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S010",
+        "problem_id": "P1",
+        "problem_title": "Toán lời văn nhiều bước: Cửa hàng bánh (Lớp 4–5)",
+        "student_name": "Đặng Hải Yến",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Hiểu sai đề: chỉ tính tiền 1 chiếc bánh mì thay vì 5 chiếc.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S011",
+        "problem_id": "P2",
+        "problem_title": "Tỉ số phần trăm & phí giao hàng (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Lý Minh Khôi",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Chính xác hoàn toàn.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S012",
+        "problem_id": "P2",
+        "problem_title": "Tỉ số phần trăm & phí giao hàng (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Phan Khánh Chi",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Cách giải khác hợp lệ (nhân hệ số 1.25).",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S013",
+        "problem_id": "P2",
+        "problem_title": "Tỉ số phần trăm & phí giao hàng (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Võ Nhật Minh",
+        "ground_truth_score": 1.5,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Sai phép tính phần trăm bước 1 (ra 12 thay vì 10), bước sau đúng theo ECF.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 1.25,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.25
+          },
+          "verified_cot": {
+            "score": 1.5,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S014",
+        "problem_id": "P2",
+        "problem_title": "Tỉ số phần trăm & phí giao hàng (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Trịnh Bảo Ngọc",
+        "ground_truth_score": 1.75,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Cộng nhầm ở bước cuối (50 + 3 + 4 = 58).",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.25
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.75
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.25
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.25
+          },
+          "verified_cot": {
+            "score": 1.75,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S015",
+        "problem_id": "P2",
+        "problem_title": "Tỉ số phần trăm & phí giao hàng (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Dương Quang Huy",
+        "ground_truth_score": 1.25,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Bỏ sót khoản thưởng 4 nghìn đồng (lỗi PaLM 62B ở Hình 10 bài báo gốc).",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.25
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "ablation_no_verifier": {
+            "score": 1.25,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.25,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S016",
+        "problem_id": "P2",
+        "problem_title": "Tỉ số phần trăm & phí giao hàng (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Mai Phương Thảo",
+        "ground_truth_score": 0.75,
+        "ground_truth_error": "SYMBOL_MAPPING_ERROR",
+        "note": "Bước 1 đúng, bước 2 thay nhầm phụ phí 10 thành 4.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.25
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.25
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.25
+          },
+          "ablation_no_verifier": {
+            "score": 0.75,
+            "error_type": "SYMBOL_MAPPING_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.75,
+            "error_type": "SYMBOL_MAPPING_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S017",
+        "problem_id": "P2",
+        "problem_title": "Tỉ số phần trăm & phí giao hàng (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Tô Anh Quân",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Đáp số trùng 57 nhưng phép tính vô nghĩa.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S018",
+        "problem_id": "P2",
+        "problem_title": "Tỉ số phần trăm & phí giao hàng (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Đinh Ngọc Hân",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Chỉ ghi đáp số cuối.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S019",
+        "problem_id": "P2",
+        "problem_title": "Tỉ số phần trăm & phí giao hàng (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Nguyễn Minh Anh",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Hiểu sai 25% là cộng thẳng 25 nghìn đồng.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S020",
+        "problem_id": "P2",
+        "problem_title": "Tỉ số phần trăm & phí giao hàng (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Trần Gia Bảo",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Trừ ngược các khoản phí thay vì cộng thêm.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S021",
+        "problem_id": "P3",
+        "problem_title": "Phép nhân nhiều bước: Vườn hoa hồng (Lớp 4–5, chuyển thể Bảng 10)",
+        "student_name": "Lê Hoàng Nam",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Đúng hoàn toàn.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S022",
+        "problem_id": "P3",
+        "problem_title": "Phép nhân nhiều bước: Vườn hoa hồng (Lớp 4–5, chuyển thể Bảng 10)",
+        "student_name": "Phạm Thu Hà",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Cách giải khác hợp lệ (tính số gai mỗi bụi trước).",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S023",
+        "problem_id": "P3",
+        "problem_title": "Phép nhân nhiều bước: Vườn hoa hồng (Lớp 4–5, chuyển thể Bảng 10)",
+        "student_name": "Đỗ Quốc Khánh",
+        "ground_truth_score": 1.5,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Chuyển thể Bảng 10 bài báo gốc: đúng lập luận nhưng 75 x 8 = 300.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.5
+          },
+          "verified_cot": {
+            "score": 1.5,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S024",
+        "problem_id": "P3",
+        "problem_title": "Phép nhân nhiều bước: Vườn hoa hồng (Lớp 4–5, chuyển thể Bảng 10)",
+        "student_name": "Vũ Ngọc Linh",
+        "ground_truth_score": 1.25,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Nhân sai bước 1 (3 x 25 = 65), bước 2 đúng theo ECF.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.25
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.25
+          },
+          "verified_cot": {
+            "score": 1.25,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S025",
+        "problem_id": "P3",
+        "problem_title": "Phép nhân nhiều bước: Vườn hoa hồng (Lớp 4–5, chuyển thể Bảng 10)",
+        "student_name": "Bùi Đức Mạnh",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Đúng bước 1 nhưng quên nhân 8 gai mỗi bông.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S026",
+        "problem_id": "P3",
+        "problem_title": "Phép nhân nhiều bước: Vườn hoa hồng (Lớp 4–5, chuyển thể Bảng 10)",
+        "student_name": "Hoàng Thảo Vy",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Chỉ tìm số bông hoa mà chưa tìm số gai.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S027",
+        "problem_id": "P3",
+        "problem_title": "Phép nhân nhiều bước: Vườn hoa hồng (Lớp 4–5, chuyển thể Bảng 10)",
+        "student_name": "Ngô Tuấn Kiệt",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Chỉ ghi đáp số cuối.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S028",
+        "problem_id": "P3",
+        "problem_title": "Phép nhân nhiều bước: Vườn hoa hồng (Lớp 4–5, chuyển thể Bảng 10)",
+        "student_name": "Đặng Hải Yến",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Thiếu bước giải thích số 24 lấy từ đâu.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S029",
+        "problem_id": "P3",
+        "problem_title": "Phép nhân nhiều bước: Vườn hoa hồng (Lớp 4–5, chuyển thể Bảng 10)",
+        "student_name": "Lý Minh Khôi",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Dùng phép cộng thay vì phép nhân.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S030",
+        "problem_id": "P3",
+        "problem_title": "Phép nhân nhiều bước: Vườn hoa hồng (Lớp 4–5, chuyển thể Bảng 10)",
+        "student_name": "Phan Khánh Chi",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Hiểu sai hoàn toàn quan hệ nhân giữa các đại lượng.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S031",
+        "problem_id": "P4",
+        "problem_title": "Toán Tổng – Hiệu: Đồng xu vàng và bạc (Lớp 5–6, chuyển thể Bảng 11)",
+        "student_name": "Võ Nhật Minh",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Đúng chuẩn công thức tổng hiệu.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S032",
+        "problem_id": "P4",
+        "problem_title": "Toán Tổng – Hiệu: Đồng xu vàng và bạc (Lớp 5–6, chuyển thể Bảng 11)",
+        "student_name": "Trịnh Bảo Ngọc",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Cách giải khác hợp lệ (tìm số bé trước rồi cộng hiệu).",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S033",
+        "problem_id": "P4",
+        "problem_title": "Toán Tổng – Hiệu: Đồng xu vàng và bạc (Lớp 5–6, chuyển thể Bảng 11)",
+        "student_name": "Dương Quang Huy",
+        "ground_truth_score": 1.5,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Bước 1 đúng, bước 2 chia nhầm 140 : 2 = 60.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.5
+          },
+          "verified_cot": {
+            "score": 1.5,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S034",
+        "problem_id": "P4",
+        "problem_title": "Toán Tổng – Hiệu: Đồng xu vàng và bạc (Lớp 5–6, chuyển thể Bảng 11)",
+        "student_name": "Mai Phương Thảo",
+        "ground_truth_score": 1.25,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Cộng nhầm 110 + 30 = 150, bước 2 chia đúng theo ECF.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.25
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.75
+          },
+          "verified_cot": {
+            "score": 1.25,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S035",
+        "problem_id": "P4",
+        "problem_title": "Toán Tổng – Hiệu: Đồng xu vàng và bạc (Lớp 5–6, chuyển thể Bảng 11)",
+        "student_name": "Tô Anh Quân",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Quên chia đôi ở bước cuối.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S036",
+        "problem_id": "P4",
+        "problem_title": "Toán Tổng – Hiệu: Đồng xu vàng và bạc (Lớp 5–6, chuyển thể Bảng 11)",
+        "student_name": "Đinh Ngọc Hân",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Thiếu bước chia 2.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S037",
+        "problem_id": "P4",
+        "problem_title": "Toán Tổng – Hiệu: Đồng xu vàng và bạc (Lớp 5–6, chuyển thể Bảng 11)",
+        "student_name": "Nguyễn Minh Anh",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Chỉ ghi đáp số.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S038",
+        "problem_id": "P4",
+        "problem_title": "Toán Tổng – Hiệu: Đồng xu vàng và bạc (Lớp 5–6, chuyển thể Bảng 11)",
+        "student_name": "Trần Gia Bảo",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Đáp số đúng nhưng tự bịa số 40 không lập luận.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S039",
+        "problem_id": "P4",
+        "problem_title": "Toán Tổng – Hiệu: Đồng xu vàng và bạc (Lớp 5–6, chuyển thể Bảng 11)",
+        "student_name": "Lê Hoàng Nam",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Chuyển thể Bảng 11 bài báo gốc: quên chia 2 khi tìm tổng-hiệu.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S040",
+        "problem_id": "P4",
+        "problem_title": "Toán Tổng – Hiệu: Đồng xu vàng và bạc (Lớp 5–6, chuyển thể Bảng 11)",
+        "student_name": "Phạm Thu Hà",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Bỏ qua dữ kiện chênh lệch 30 đồng xu.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S041",
+        "problem_id": "P5",
+        "problem_title": "Toán chuyển động đều: Tàu thủy đi và về (Lớp 5–7, chuyển thể Hình 10)",
+        "student_name": "Đỗ Quốc Khánh",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Đúng hoàn toàn.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S042",
+        "problem_id": "P5",
+        "problem_title": "Toán chuyển động đều: Tàu thủy đi và về (Lớp 5–7, chuyển thể Hình 10)",
+        "student_name": "Vũ Ngọc Linh",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Cách diễn đạt khác nhưng chính xác từng bước.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S043",
+        "problem_id": "P5",
+        "problem_title": "Toán chuyển động đều: Tàu thủy đi và về (Lớp 5–7, chuyển thể Hình 10)",
+        "student_name": "Bùi Đức Mạnh",
+        "ground_truth_score": 1.75,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Chia sai ở bước cuối (30 : 6 = 6).",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.25
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.75
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.25
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.25
+          },
+          "verified_cot": {
+            "score": 1.75,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S044",
+        "problem_id": "P5",
+        "problem_title": "Toán chuyển động đều: Tàu thủy đi và về (Lớp 5–7, chuyển thể Hình 10)",
+        "student_name": "Hoàng Thảo Vy",
+        "ground_truth_score": 1.5,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Nhân sai bước 2 (3 x 10 = 36), bước 3 tính đúng theo ECF.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 1.25,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": -0.25
+          },
+          "verified_cot": {
+            "score": 1.5,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S045",
+        "problem_id": "P5",
+        "problem_title": "Toán chuyển động đều: Tàu thủy đi và về (Lớp 5–7, chuyển thể Hình 10)",
+        "student_name": "Ngô Tuấn Kiệt",
+        "ground_truth_score": 1.25,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Thiếu bước chia cho vận tốc lúc về.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.25
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "ablation_no_verifier": {
+            "score": 1.25,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.25,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S046",
+        "problem_id": "P5",
+        "problem_title": "Toán chuyển động đều: Tàu thủy đi và về (Lớp 5–7, chuyển thể Hình 10)",
+        "student_name": "Đặng Hải Yến",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "SYMBOL_MAPPING_ERROR",
+        "note": "Chuyển thể Hình 10 (lỗi PaLM 62B): nhầm vận tốc về 6 thay vì 10.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "SYMBOL_MAPPING_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "SYMBOL_MAPPING_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S047",
+        "problem_id": "P5",
+        "problem_title": "Toán chuyển động đều: Tàu thủy đi và về (Lớp 5–7, chuyển thể Hình 10)",
+        "student_name": "Lý Minh Khôi",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Trùng đáp số 5 nhưng công thức hoàn toàn sai.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S048",
+        "problem_id": "P5",
+        "problem_title": "Toán chuyển động đều: Tàu thủy đi và về (Lớp 5–7, chuyển thể Hình 10)",
+        "student_name": "Phan Khánh Chi",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Không có bước lập luận.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S049",
+        "problem_id": "P5",
+        "problem_title": "Toán chuyển động đều: Tàu thủy đi và về (Lớp 5–7, chuyển thể Hình 10)",
+        "student_name": "Võ Nhật Minh",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Cộng hai vận tốc ra thời gian.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S050",
+        "problem_id": "P5",
+        "problem_title": "Toán chuyển động đều: Tàu thủy đi và về (Lớp 5–7, chuyển thể Hình 10)",
+        "student_name": "Trịnh Bảo Ngọc",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Sai cả thời gian đi lẫn đảo ngược vận tốc đi và về.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S051",
+        "problem_id": "P6",
+        "problem_title": "Giải phương trình bậc nhất cơ bản (Đại số Lớp 8–9)",
+        "student_name": "Dương Quang Huy",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Biến đổi tương đương chuẩn.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S052",
+        "problem_id": "P6",
+        "problem_title": "Giải phương trình bậc nhất cơ bản (Đại số Lớp 8–9)",
+        "student_name": "Mai Phương Thảo",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Cách giải khác hợp lệ (chia 2 trước).",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S053",
+        "problem_id": "P6",
+        "problem_title": "Giải phương trình bậc nhất cơ bản (Đại số Lớp 8–9)",
+        "student_name": "Tô Anh Quân",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Chuyển vế quên đổi dấu (+6 không đổi thành -6).",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S054",
+        "problem_id": "P6",
+        "problem_title": "Giải phương trình bậc nhất cơ bản (Đại số Lớp 8–9)",
+        "student_name": "Đinh Ngọc Hân",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Chuyển vế đúng (2x = 14), bước chia 14:2 sai ra 8.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S055",
+        "problem_id": "P6",
+        "problem_title": "Giải phương trình bậc nhất cơ bản (Đại số Lớp 8–9)",
+        "student_name": "Nguyễn Minh Anh",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Dừng lại ở 2x = 14, quên chia 2 tìm x.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S056",
+        "problem_id": "P6",
+        "problem_title": "Giải phương trình bậc nhất cơ bản (Đại số Lớp 8–9)",
+        "student_name": "Trần Gia Bảo",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Biến đổi từ 2x = 14 sang x = 14 sai.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S057",
+        "problem_id": "P6",
+        "problem_title": "Giải phương trình bậc nhất cơ bản (Đại số Lớp 8–9)",
+        "student_name": "Lê Hoàng Nam",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Chỉ ghi nghiệm, không trình bày bước giải.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S058",
+        "problem_id": "P6",
+        "problem_title": "Giải phương trình bậc nhất cơ bản (Đại số Lớp 8–9)",
+        "student_name": "Phạm Thu Hà",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Không có biến đổi đại số trung gian.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S059",
+        "problem_id": "P6",
+        "problem_title": "Giải phương trình bậc nhất cơ bản (Đại số Lớp 8–9)",
+        "student_name": "Đỗ Quốc Khánh",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Không biết cách giải phương trình bậc nhất.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S060",
+        "problem_id": "P6",
+        "problem_title": "Giải phương trình bậc nhất cơ bản (Đại số Lớp 8–9)",
+        "student_name": "Vũ Ngọc Linh",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Lập luận đại số sai hoàn toàn.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S061",
+        "problem_id": "P7",
+        "problem_title": "Hình học phẳng: Diện tích mảnh vườn chữ nhật (Lớp 5–6)",
+        "student_name": "Bùi Đức Mạnh",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Chính xác từng bước.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S062",
+        "problem_id": "P7",
+        "problem_title": "Hình học phẳng: Diện tích mảnh vườn chữ nhật (Lớp 5–6)",
+        "student_name": "Hoàng Thảo Vy",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Cách giải khác hợp lệ (tính 2 lần chiều dài trước).",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S063",
+        "problem_id": "P7",
+        "problem_title": "Hình học phẳng: Diện tích mảnh vườn chữ nhật (Lớp 5–6)",
+        "student_name": "Ngô Tuấn Kiệt",
+        "ground_truth_score": 1.25,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Chia nhầm nửa chu vi (56:2=26), bước 2-3 đúng theo ECF.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.25
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "ablation_no_verifier": {
+            "score": 1.25,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.25,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S064",
+        "problem_id": "P7",
+        "problem_title": "Hình học phẳng: Diện tích mảnh vườn chữ nhật (Lớp 5–6)",
+        "student_name": "Đặng Hải Yến",
+        "ground_truth_score": 1.75,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Nhân nhầm bước cuối (18 x 10 = 190).",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.25
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.75
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.25
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.25
+          },
+          "verified_cot": {
+            "score": 1.75,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S065",
+        "problem_id": "P7",
+        "problem_title": "Hình học phẳng: Diện tích mảnh vườn chữ nhật (Lớp 5–6)",
+        "student_name": "Lý Minh Khôi",
+        "ground_truth_score": 1.25,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Tìm đúng chiều rộng nhưng quên bước tính diện tích.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.25
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "ablation_no_verifier": {
+            "score": 1.25,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.25,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S066",
+        "problem_id": "P7",
+        "problem_title": "Hình học phẳng: Diện tích mảnh vườn chữ nhật (Lớp 5–6)",
+        "student_name": "Phan Khánh Chi",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "SYMBOL_MAPPING_ERROR",
+        "note": "Tính đúng nửa chu vi 28 nhưng khi trừ lại lấy nhầm chu vi 56.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "SYMBOL_MAPPING_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "SYMBOL_MAPPING_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S067",
+        "problem_id": "P7",
+        "problem_title": "Hình học phẳng: Diện tích mảnh vườn chữ nhật (Lớp 5–6)",
+        "student_name": "Võ Nhật Minh",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Chỉ ghi đáp số.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S068",
+        "problem_id": "P7",
+        "problem_title": "Hình học phẳng: Diện tích mảnh vườn chữ nhật (Lớp 5–6)",
+        "student_name": "Trịnh Bảo Ngọc",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Thiếu chứng minh chiều rộng bằng 10 m.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S069",
+        "problem_id": "P7",
+        "problem_title": "Hình học phẳng: Diện tích mảnh vườn chữ nhật (Lớp 5–6)",
+        "student_name": "Dương Quang Huy",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Quên chia đôi chu vi trước khi trừ chiều dài.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S070",
+        "problem_id": "P7",
+        "problem_title": "Hình học phẳng: Diện tích mảnh vườn chữ nhật (Lớp 5–6)",
+        "student_name": "Mai Phương Thảo",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Nhầm chu vi là chiều rộng.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S071",
+        "problem_id": "P8",
+        "problem_title": "Toán tổ hợp đơn giản: Giải bóng rổ học sinh (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Tô Anh Quân",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Chính xác hoàn toàn.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S072",
+        "problem_id": "P8",
+        "problem_title": "Toán tổ hợp đơn giản: Giải bóng rổ học sinh (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Đinh Ngọc Hân",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Cách giải khác hợp lệ (tính tổng số đội trước).",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S073",
+        "problem_id": "P8",
+        "problem_title": "Toán tổ hợp đơn giản: Giải bóng rổ học sinh (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Nguyễn Minh Anh",
+        "ground_truth_score": 1.75,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Nhân nhầm ở bước cuối (4 x 12 = 44).",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.25
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.75
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.25
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.25
+          },
+          "verified_cot": {
+            "score": 1.75,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S074",
+        "problem_id": "P8",
+        "problem_title": "Toán tổ hợp đơn giản: Giải bóng rổ học sinh (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Trần Gia Bảo",
+        "ground_truth_score": 1.25,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Sai phép nhân bước 1 (2x5=12), bước sau tính đúng theo ECF.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.25
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.75
+          },
+          "verified_cot": {
+            "score": 1.25,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S075",
+        "problem_id": "P8",
+        "problem_title": "Toán tổ hợp đơn giản: Giải bóng rổ học sinh (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Lê Hoàng Nam",
+        "ground_truth_score": 1.25,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Quên nhân với 4 trường ở bước cuối.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.25
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "ablation_no_verifier": {
+            "score": 1.25,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.25,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S076",
+        "problem_id": "P8",
+        "problem_title": "Toán tổ hợp đơn giản: Giải bóng rổ học sinh (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Phạm Thu Hà",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "SYMBOL_MAPPING_ERROR",
+        "note": "Gán nhầm 4 trường thành 4 huấn luyện viên của mỗi trường.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "SYMBOL_MAPPING_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "SYMBOL_MAPPING_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S077",
+        "problem_id": "P8",
+        "problem_title": "Toán tổ hợp đơn giản: Giải bóng rổ học sinh (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Đỗ Quốc Khánh",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Chỉ ghi đáp số.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S078",
+        "problem_id": "P8",
+        "problem_title": "Toán tổ hợp đơn giản: Giải bóng rổ học sinh (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Vũ Ngọc Linh",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Không giải thích 40 và 8 tính từ đâu.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S079",
+        "problem_id": "P8",
+        "problem_title": "Toán tổ hợp đơn giản: Giải bóng rổ học sinh (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Bùi Đức Mạnh",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Cộng tất cả các số trong đề bài.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.75,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.75
+          },
+          "verified_cot": {
+            "score": 0.75,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.75
+          }
+        }
+      },
+      {
+        "id": "S080",
+        "problem_id": "P8",
+        "problem_title": "Toán tổ hợp đơn giản: Giải bóng rổ học sinh (Lớp 5–6, chuyển thể Hình 10)",
+        "student_name": "Hoàng Thảo Vy",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Hiểu sai mỗi trường chỉ có 1 đội thay vì 2 đội.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S081",
+        "problem_id": "P9",
+        "problem_title": "Toán năng suất & thu nhập làm thêm (Lớp 6–7, chuyển thể Bảng 10)",
+        "student_name": "Ngô Tuấn Kiệt",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Chính xác hoàn toàn.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S082",
+        "problem_id": "P9",
+        "problem_title": "Toán năng suất & thu nhập làm thêm (Lớp 6–7, chuyển thể Bảng 10)",
+        "student_name": "Đặng Hải Yến",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Cách giải khác hợp lệ (tính thu nhập 1 tuần trước rồi nhân 4).",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S083",
+        "problem_id": "P9",
+        "problem_title": "Toán năng suất & thu nhập làm thêm (Lớp 6–7, chuyển thể Bảng 10)",
+        "student_name": "Lý Minh Khôi",
+        "ground_truth_score": 1.75,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Cộng nhầm ở bước cuối (2400 + 1800 = 4100).",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.25
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.75
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.25
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.25
+          },
+          "verified_cot": {
+            "score": 1.75,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S084",
+        "problem_id": "P9",
+        "problem_title": "Toán năng suất & thu nhập làm thêm (Lớp 6–7, chuyển thể Bảng 10)",
+        "student_name": "Phan Khánh Chi",
+        "ground_truth_score": 1.5,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Tính sai tiền công dạy thêm (ra 2000 thay vì 2400), bước sau đúng theo ECF.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 1.5,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.75,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.25
+          }
+        }
+      },
+      {
+        "id": "S085",
+        "problem_id": "P9",
+        "problem_title": "Toán năng suất & thu nhập làm thêm (Lớp 6–7, chuyển thể Bảng 10)",
+        "student_name": "Võ Nhật Minh",
+        "ground_truth_score": 1.5,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Tính đúng hai khoản nhưng quên cộng tổng thu nhập.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": -0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 1.5,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.5,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S086",
+        "problem_id": "P9",
+        "problem_title": "Toán năng suất & thu nhập làm thêm (Lớp 6–7, chuyển thể Bảng 10)",
+        "student_name": "Trịnh Bảo Ngọc",
+        "ground_truth_score": 0.75,
+        "ground_truth_error": "SYMBOL_MAPPING_ERROR",
+        "note": "Quên nhân 4 tuần cho khoản trợ giảng (gán sai hệ số thời gian).",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.25
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.25
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.25
+          },
+          "ablation_no_verifier": {
+            "score": 0.75,
+            "error_type": "SYMBOL_MAPPING_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.75,
+            "error_type": "SYMBOL_MAPPING_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S087",
+        "problem_id": "P9",
+        "problem_title": "Toán năng suất & thu nhập làm thêm (Lớp 6–7, chuyển thể Bảng 10)",
+        "student_name": "Dương Quang Huy",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Chỉ ghi đáp số.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S088",
+        "problem_id": "P9",
+        "problem_title": "Toán năng suất & thu nhập làm thêm (Lớp 6–7, chuyển thể Bảng 10)",
+        "student_name": "Mai Phương Thảo",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Không trình bày cách tính ra 2400 và 1800.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S089",
+        "problem_id": "P9",
+        "problem_title": "Toán năng suất & thu nhập làm thêm (Lớp 6–7, chuyển thể Bảng 10)",
+        "student_name": "Tô Anh Quân",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Chỉ tính thu nhập 1 tuần thay vì cả tháng 4 tuần.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S090",
+        "problem_id": "P9",
+        "problem_title": "Toán năng suất & thu nhập làm thêm (Lớp 6–7, chuyển thể Bảng 10)",
+        "student_name": "Đinh Ngọc Hân",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Cộng hai đơn giá thay vì nhân số giờ và số tuần.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S091",
+        "problem_id": "P10",
+        "problem_title": "Chuyển đổi đơn vị đo & phép chia: Cắt dây thép (Lớp 4–5, chuyển thể Hình 10)",
+        "student_name": "Nguyễn Minh Anh",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Chuyển thể Hình 10: đổi đơn vị chuẩn và chia chính xác.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S092",
+        "problem_id": "P10",
+        "problem_title": "Chuyển đổi đơn vị đo & phép chia: Cắt dây thép (Lớp 4–5, chuyển thể Hình 10)",
+        "student_name": "Trần Gia Bảo",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Cách giải khác hợp lệ (đổi cm sang mét).",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S093",
+        "problem_id": "P10",
+        "problem_title": "Chuyển đổi đơn vị đo & phép chia: Cắt dây thép (Lớp 4–5, chuyển thể Hình 10)",
+        "student_name": "Lê Hoàng Nam",
+        "ground_truth_score": 1.5,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Đổi đơn vị đúng nhưng chia sai 400 : 50 = 6.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.5
+          },
+          "verified_cot": {
+            "score": 1.5,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S094",
+        "problem_id": "P10",
+        "problem_title": "Chuyển đổi đơn vị đo & phép chia: Cắt dây thép (Lớp 4–5, chuyển thể Hình 10)",
+        "student_name": "Phạm Thu Hà",
+        "ground_truth_score": 1.25,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Nhân nhầm bước đổi đơn vị (4x100=450), bước 2 đúng theo ECF.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": -0.25
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.75
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.75
+          },
+          "verified_cot": {
+            "score": 1.25,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S095",
+        "problem_id": "P10",
+        "problem_title": "Chuyển đổi đơn vị đo & phép chia: Cắt dây thép (Lớp 4–5, chuyển thể Hình 10)",
+        "student_name": "Đỗ Quốc Khánh",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Mới đổi đơn vị xong thì dừng, quên chia cho 50.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S096",
+        "problem_id": "P10",
+        "problem_title": "Chuyển đổi đơn vị đo & phép chia: Cắt dây thép (Lớp 4–5, chuyển thể Hình 10)",
+        "student_name": "Vũ Ngọc Linh",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Thiếu bước chia tìm số đoạn.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S097",
+        "problem_id": "P10",
+        "problem_title": "Chuyển đổi đơn vị đo & phép chia: Cắt dây thép (Lớp 4–5, chuyển thể Hình 10)",
+        "student_name": "Bùi Đức Mạnh",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Chỉ ghi đáp số.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S098",
+        "problem_id": "P10",
+        "problem_title": "Chuyển đổi đơn vị đo & phép chia: Cắt dây thép (Lớp 4–5, chuyển thể Hình 10)",
+        "student_name": "Hoàng Thảo Vy",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Trùng đáp số 8 nhưng phép tính sai bản chất.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S099",
+        "problem_id": "P10",
+        "problem_title": "Chuyển đổi đơn vị đo & phép chia: Cắt dây thép (Lớp 4–5, chuyển thể Hình 10)",
+        "student_name": "Ngô Tuấn Kiệt",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Lỗi kinh điển Hình 10 bài báo gốc: quên đổi đơn vị và nhân ngược.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S100",
+        "problem_id": "P10",
+        "problem_title": "Chuyển đổi đơn vị đo & phép chia: Cắt dây thép (Lớp 4–5, chuyển thể Hình 10)",
+        "student_name": "Đặng Hải Yến",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Trừ hai đại lượng khác đơn vị.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S101",
+        "problem_id": "P11",
+        "problem_title": "Giải phương trình bậc nhất hai vế chứa ẩn (Đại số Lớp 8)",
+        "student_name": "Lý Minh Khôi",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Chuyển vế đổi dấu và giải đúng.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S102",
+        "problem_id": "P11",
+        "problem_title": "Giải phương trình bậc nhất hai vế chứa ẩn (Đại số Lớp 8)",
+        "student_name": "Phan Khánh Chi",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Đầy đủ từng bước biến đổi tương đương.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S103",
+        "problem_id": "P11",
+        "problem_title": "Giải phương trình bậc nhất hai vế chứa ẩn (Đại số Lớp 8)",
+        "student_name": "Võ Nhật Minh",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Chuyển -7 sang phải nhưng không đổi dấu (8 - 7 = 1).",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S104",
+        "problem_id": "P11",
+        "problem_title": "Giải phương trình bậc nhất hai vế chứa ẩn (Đại số Lớp 8)",
+        "student_name": "Trịnh Bảo Ngọc",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Chuyển vế đúng (3x=15) nhưng chia nhầm 15:3 = 4.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S105",
+        "problem_id": "P11",
+        "problem_title": "Giải phương trình bậc nhất hai vế chứa ẩn (Đại số Lớp 8)",
+        "student_name": "Dương Quang Huy",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Thu gọn đúng 3x = 15 nhưng quên chia 3.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S106",
+        "problem_id": "P11",
+        "problem_title": "Giải phương trình bậc nhất hai vế chứa ẩn (Đại số Lớp 8)",
+        "student_name": "Mai Phương Thảo",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Chuyển 2x sang trái quên đổi dấu nên thành 7x.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S107",
+        "problem_id": "P11",
+        "problem_title": "Giải phương trình bậc nhất hai vế chứa ẩn (Đại số Lớp 8)",
+        "student_name": "Tô Anh Quân",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Chỉ ghi nghiệm cuối.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S108",
+        "problem_id": "P11",
+        "problem_title": "Giải phương trình bậc nhất hai vế chứa ẩn (Đại số Lớp 8)",
+        "student_name": "Đinh Ngọc Hân",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Thiếu bước biến đổi đại số.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S109",
+        "problem_id": "P11",
+        "problem_title": "Giải phương trình bậc nhất hai vế chứa ẩn (Đại số Lớp 8)",
+        "student_name": "Nguyễn Minh Anh",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Cộng tất cả hệ số, không biết giải phương trình.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S110",
+        "problem_id": "P11",
+        "problem_title": "Giải phương trình bậc nhất hai vế chứa ẩn (Đại số Lớp 8)",
+        "student_name": "Trần Gia Bảo",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Bỏ qua hoàn toàn các hằng số tự do.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S111",
+        "problem_id": "P12",
+        "problem_title": "Lập phương trình giải bài toán tuổi (Đại số Lớp 8–9)",
+        "student_name": "Lê Hoàng Nam",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Lập và giải phương trình chuẩn xác.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S112",
+        "problem_id": "P12",
+        "problem_title": "Lập phương trình giải bài toán tuổi (Đại số Lớp 8–9)",
+        "student_name": "Phạm Thu Hà",
+        "ground_truth_score": 2.0,
+        "ground_truth_error": "CORRECT",
+        "note": "Cách giải khác hợp lệ (tổng-tỉ) ra đúng đáp số.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S113",
+        "problem_id": "P12",
+        "problem_title": "Lập phương trình giải bài toán tuổi (Đại số Lớp 8–9)",
+        "student_name": "Đỗ Quốc Khánh",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Lập phương trình đúng nhưng chia sai 48 : 4 = 14.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S114",
+        "problem_id": "P12",
+        "problem_title": "Lập phương trình giải bài toán tuổi (Đại số Lớp 8–9)",
+        "student_name": "Vũ Ngọc Linh",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "CALCULATOR_ERROR",
+        "note": "Lập đúng x + 3x = 48 nhưng thu gọn sai thành 3x = 48.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S115",
+        "problem_id": "P12",
+        "problem_title": "Lập phương trình giải bài toán tuổi (Đại số Lớp 8–9)",
+        "student_name": "Bùi Đức Mạnh",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Mới lập và thu gọn đến 4x = 48, chưa tìm ra x.",
+        "predictions": {
+          "direct": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.5,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -0.5
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S116",
+        "problem_id": "P12",
+        "problem_title": "Lập phương trình giải bài toán tuổi (Đại số Lớp 8–9)",
+        "student_name": "Hoàng Thảo Vy",
+        "ground_truth_score": 1.0,
+        "ground_truth_error": "ONE_STEP_MISSING",
+        "note": "Thiếu bước chia 4 tìm nghiệm.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": -1.0
+          },
+          "ablation_no_verifier": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 1.0,
+            "error_type": "ONE_STEP_MISSING",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S117",
+        "problem_id": "P12",
+        "problem_title": "Lập phương trình giải bài toán tuổi (Đại số Lớp 8–9)",
+        "student_name": "Ngô Tuấn Kiệt",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Chỉ ghi đáp số cuối.",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.5,
+            "error_type": "CORRECT_BY_CHANCE",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S118",
+        "problem_id": "P12",
+        "problem_title": "Lập phương trình giải bài toán tuổi (Đại số Lớp 8–9)",
+        "student_name": "Đặng Hải Yến",
+        "ground_truth_score": 0.5,
+        "ground_truth_error": "CORRECT_BY_CHANCE",
+        "note": "Không giải thích vì sao chia 4 (thiếu bước lập phương trình hoặc tổng số phần).",
+        "predictions": {
+          "direct": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "vanilla_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_cot_after_score": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "ablation_no_verifier": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          },
+          "verified_cot": {
+            "score": 2.0,
+            "error_type": "CORRECT",
+            "diff": 1.5
+          }
+        }
+      },
+      {
+        "id": "S119",
+        "problem_id": "P12",
+        "problem_title": "Lập phương trình giải bài toán tuổi (Đại số Lớp 8–9)",
+        "student_name": "Lý Minh Khôi",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Nhầm tổng tuổi hai bố con thành tuổi bố.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      },
+      {
+        "id": "S120",
+        "problem_id": "P12",
+        "problem_title": "Lập phương trình giải bài toán tuổi (Đại số Lớp 8–9)",
+        "student_name": "Phan Khánh Chi",
+        "ground_truth_score": 0.0,
+        "ground_truth_error": "SEMANTIC_ERROR",
+        "note": "Hiểu sai gấp 3 lần thành hơn 3 tuổi.",
+        "predictions": {
+          "direct": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "vanilla_cot": {
+            "score": 1.0,
+            "error_type": "CALCULATOR_ERROR",
+            "diff": 1.0
+          },
+          "ablation_cot_after_score": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "ablation_no_verifier": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          },
+          "verified_cot": {
+            "score": 0.0,
+            "error_type": "SEMANTIC_ERROR",
+            "diff": 0.0
+          }
+        }
+      }
+    ],
+    "markdown_report": "## Bảng Kết quả Thực nghiệm & Ablation Study (ViMath-CoT-120)\n\n| Phương pháp | Nhóm | QWK ↑ | Pearson r ↑ | MAE ↓ | Đúng điểm (%) ↑ | Lệch ≤0.25 (%) ↑ | Error F1 (%) ↑ |\n| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |\n| Direct Prompting (Baseline 1) | Baseline | 0.3971 | 0.4020 | 0.6354 | 36.7% | 38.3% | 19.4% |\n| Vanilla CoT (Baseline 2 — Wei et al.) | Baseline | 0.3974 | 0.5045 | 0.5312 | 32.5% | 43.3% | 41.3% |\n| Ablation: Reasoning After Score | Ablation | 0.3971 | 0.4020 | 0.6354 | 36.7% | 38.3% | 19.4% |\n| Ablation: Verified-CoT (không Verifier) | Ablation | 0.9531 | 0.9582 | 0.0750 | 85.0% | 92.5% | 73.7% |\n| **Verified-CoT (Đề xuất)** | Proposed | **0.9775** | **0.9779** | **0.0208** | **97.5%** | **98.3%** | **98.5%** |"
+  },
+  "exp1_confusion_matrix": {
+    "labels": [
+      "CORRECT",
+      "CALCULATOR_ERROR",
+      "ONE_STEP_MISSING",
+      "SYMBOL_MAPPING_ERROR",
+      "CORRECT_BY_CHANCE",
+      "SEMANTIC_ERROR"
+    ],
+    "labels_vi": [
+      "Đúng hoàn toàn",
+      "Lỗi tính toán / biến đổi đại số",
+      "Thiếu bước suy luận",
+      "Gán nhầm số liệu / đại lượng từ đề bài",
+      "Đáp số đúng nhưng suy luận sai / thiếu lập luận",
+      "Hiểu sai đề / Lập luận mâu thuẫn"
+    ],
+    "matrix": [
+      [
+        24,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        26,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        23,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        23
+      ]
+    ]
+  },
+  "exp2_ocr_robustness": {
+    "curves": [
+      {
+        "noise_pct": 0,
+        "perturbed_samples": 0,
+        "direct_qwk": 0.3971,
+        "vanilla_cot_qwk": 0.3974,
+        "verified_cot_qwk": 0.9775,
+        "verified_cot_mae": 0.0208,
+        "ocr_guard_recall_pct": 100.0
+      },
+      {
+        "noise_pct": 5,
+        "perturbed_samples": 27,
+        "direct_qwk": 0.3971,
+        "vanilla_cot_qwk": 0.3974,
+        "verified_cot_qwk": 0.8189,
+        "verified_cot_mae": 0.1479,
+        "ocr_guard_recall_pct": 59.3
+      },
+      {
+        "noise_pct": 10,
+        "perturbed_samples": 54,
+        "direct_qwk": 0.3971,
+        "vanilla_cot_qwk": 0.3974,
+        "verified_cot_qwk": 0.6003,
+        "verified_cot_mae": 0.3187,
+        "ocr_guard_recall_pct": 64.8
+      },
+      {
+        "noise_pct": 15,
+        "perturbed_samples": 63,
+        "direct_qwk": 0.4224,
+        "vanilla_cot_qwk": 0.428,
+        "verified_cot_qwk": 0.5188,
+        "verified_cot_mae": 0.3667,
+        "ocr_guard_recall_pct": 68.3
+      },
+      {
+        "noise_pct": 20,
+        "perturbed_samples": 76,
+        "direct_qwk": 0.3322,
+        "vanilla_cot_qwk": 0.3439,
+        "verified_cot_qwk": 0.5063,
+        "verified_cot_mae": 0.4021,
+        "ocr_guard_recall_pct": 69.7
+      }
+    ]
+  },
+  "exp3_difficulty_stratification": {
+    "tiers": [
+      {
+        "difficulty": "easy",
+        "label": "Dễ (Toán 2 bước — P3, P4, P10)",
+        "n_samples": 30,
+        "direct": {
+          "qwk": 0.356,
+          "mae": 0.7083,
+          "exact_acc": 33.33,
+          "error_macro_f1": 23.33
+        },
+        "vanilla_cot": {
+          "qwk": 0.3956,
+          "mae": 0.475,
+          "exact_acc": 40.0,
+          "error_macro_f1": 45.24
+        },
+        "verified_cot": {
+          "qwk": 1.0,
+          "mae": 0.0,
+          "exact_acc": 100.0,
+          "error_macro_f1": 100.0
+        }
+      },
+      {
+        "difficulty": "medium",
+        "label": "Trung bình (Toán 3–4 bước — P1, P2, P5, P7, P8, P9)",
+        "n_samples": 60,
+        "direct": {
+          "qwk": 0.3404,
+          "mae": 0.65,
+          "exact_acc": 36.67,
+          "error_macro_f1": 19.44
+        },
+        "vanilla_cot": {
+          "qwk": 0.4058,
+          "mae": 0.5583,
+          "exact_acc": 20.0,
+          "error_macro_f1": 44.15
+        },
+        "verified_cot": {
+          "qwk": 0.9904,
+          "mae": 0.0167,
+          "exact_acc": 96.67,
+          "error_macro_f1": 97.99
+        }
+      },
+      {
+        "difficulty": "hard",
+        "label": "Khó (Đại số & Lập phương trình — P6, P11, P12)",
+        "n_samples": 30,
+        "direct": {
+          "qwk": 0.5337,
+          "mae": 0.5333,
+          "exact_acc": 40.0,
+          "error_macro_f1": 23.33
+        },
+        "vanilla_cot": {
+          "qwk": 0.3934,
+          "mae": 0.5333,
+          "exact_acc": 50.0,
+          "error_macro_f1": 44.68
+        },
+        "verified_cot": {
+          "qwk": 0.9296,
+          "mae": 0.05,
+          "exact_acc": 96.67,
+          "error_macro_f1": 96.64
+        }
+      }
+    ]
+  },
+  "exp4_system_performance": {
+    "benchmarks": [
+      {
+        "strategy": "direct",
+        "label": "Direct Prompting",
+        "n_samples": 120,
+        "total_ms": 25.6,
+        "avg_ms": 0.01,
+        "p50_ms": 0.01,
+        "p95_ms": 0.01,
+        "p99_ms": 0.02,
+        "throughput_per_sec": 4687.6
+      },
+      {
+        "strategy": "vanilla_cot",
+        "label": "Vanilla CoT",
+        "n_samples": 120,
+        "total_ms": 44.06,
+        "avg_ms": 0.167,
+        "p50_ms": 0.14,
+        "p95_ms": 0.43,
+        "p99_ms": 0.529,
+        "throughput_per_sec": 2723.7
+      },
+      {
+        "strategy": "verified_cot",
+        "label": "Verified-CoT (Full + AST + OCR Guard)",
+        "n_samples": 120,
+        "total_ms": 58.36,
+        "avg_ms": 0.281,
+        "p50_ms": 0.25,
+        "p95_ms": 0.63,
+        "p99_ms": 0.742,
+        "throughput_per_sec": 2056.4
+      }
+    ]
+  },
+  "eda": {
+    "pipeline": {
+      "engine": "Partitioned Map-Reduce Python Pipeline (Spark-Schema Compatible)",
+      "partitions": 4,
+      "source_file": "vimath_cot_120.jsonl",
+      "total_records": 120,
+      "num_features": 12,
+      "processing_time_ms": 20.96,
+      "throughput_rec_per_sec": 5725.2
+    },
+    "target_summary": {
+      "mean_score": 0.944,
+      "std_score": 0.728,
+      "min_score": 0.0,
+      "max_score": 2.0
+    },
+    "by_error_class": [
+      {
+        "group": "CALCULATOR_ERROR",
+        "count": 26,
+        "percent": 21.7,
+        "avg_score": 1.231
+      },
+      {
+        "group": "CORRECT",
+        "count": 24,
+        "percent": 20.0,
+        "avg_score": 2.0
+      },
+      {
+        "group": "CORRECT_BY_CHANCE",
+        "count": 24,
+        "percent": 20.0,
+        "avg_score": 0.5
+      },
+      {
+        "group": "ONE_STEP_MISSING",
+        "count": 16,
+        "percent": 13.3,
+        "avg_score": 1.109
+      },
+      {
+        "group": "SEMANTIC_ERROR",
+        "count": 24,
+        "percent": 20.0,
+        "avg_score": 0.0
+      },
+      {
+        "group": "SYMBOL_MAPPING_ERROR",
+        "count": 6,
+        "percent": 5.0,
+        "avg_score": 0.583
+      }
+    ],
+    "by_difficulty": [
+      {
+        "group": "easy",
+        "count": 30,
+        "percent": 25.0,
+        "avg_score": 0.975
+      },
+      {
+        "group": "hard",
+        "count": 30,
+        "percent": 25.0,
+        "avg_score": 0.8
+      },
+      {
+        "group": "medium",
+        "count": 60,
+        "percent": 50.0,
+        "avg_score": 1.0
+      }
+    ],
+    "by_grade": [
+      {
+        "group": "Lớp 4–5",
+        "count": 30,
+        "percent": 25.0,
+        "avg_score": 0.975
+      },
+      {
+        "group": "Lớp 5–6",
+        "count": 40,
+        "percent": 33.3,
+        "avg_score": 0.988
+      },
+      {
+        "group": "Lớp 5–7",
+        "count": 10,
+        "percent": 8.3,
+        "avg_score": 1.0
+      },
+      {
+        "group": "Lớp 6–7",
+        "count": 10,
+        "percent": 8.3,
+        "avg_score": 1.05
+      },
+      {
+        "group": "Lớp 8",
+        "count": 10,
+        "percent": 8.3,
+        "avg_score": 0.7
+      },
+      {
+        "group": "Lớp 8–9",
+        "count": 20,
+        "percent": 16.7,
+        "avg_score": 0.85
+      }
+    ],
+    "by_class": [
+      {
+        "group": "5A1",
+        "count": 25,
+        "percent": 20.8,
+        "avg_score": 1.14
+      },
+      {
+        "group": "5A2",
+        "count": 25,
+        "percent": 20.8,
+        "avg_score": 0.83
+      },
+      {
+        "group": "6A1",
+        "count": 20,
+        "percent": 16.7,
+        "avg_score": 0.975
+      },
+      {
+        "group": "7A1",
+        "count": 20,
+        "percent": 16.7,
+        "avg_score": 1.025
+      },
+      {
+        "group": "8A1",
+        "count": 20,
+        "percent": 16.7,
+        "avg_score": 0.75
+      },
+      {
+        "group": "9A1",
+        "count": 10,
+        "percent": 8.3,
+        "avg_score": 0.9
+      }
+    ],
+    "feature_stats": [
+      {
+        "feature": "char_len",
+        "label": "Độ dài ký tự",
+        "mean": 97.4,
+        "std": 55.491,
+        "min": 10.0,
+        "max": 262.0,
+        "corr_with_score": 0.7038
+      },
+      {
+        "feature": "word_count",
+        "label": "Số từ",
+        "mean": 25.867,
+        "std": 13.509,
+        "min": 4.0,
+        "max": 61.0,
+        "corr_with_score": 0.7314
+      },
+      {
+        "feature": "step_count",
+        "label": "Số bước lập luận",
+        "mean": 2.817,
+        "std": 1.08,
+        "min": 1.0,
+        "max": 5.0,
+        "corr_with_score": 0.6442
+      },
+      {
+        "feature": "equation_count",
+        "label": "Số biểu thức / phương trình",
+        "mean": 1.983,
+        "std": 1.14,
+        "min": 0.0,
+        "max": 5.0,
+        "corr_with_score": 0.5764
+      },
+      {
+        "feature": "valid_eq_ratio",
+        "label": "Tỉ lệ biểu thức hợp lệ",
+        "mean": 0.811,
+        "std": 0.322,
+        "min": 0.0,
+        "max": 1.0,
+        "corr_with_score": 0.1074
+      },
+      {
+        "feature": "calc_error_count",
+        "label": "Số lỗi tính toán",
+        "mean": 0.15,
+        "std": 0.357,
+        "min": 0.0,
+        "max": 1.0,
+        "corr_with_score": 0.3211
+      },
+      {
+        "feature": "algebra_error_count",
+        "label": "Số lỗi đại số",
+        "mean": 0.133,
+        "std": 0.531,
+        "min": 0.0,
+        "max": 3.0,
+        "corr_with_score": -0.153
+      },
+      {
+        "feature": "ecf_count",
+        "label": "Số bước lỗi dây chuyền (ECF)",
+        "mean": 0.108,
+        "std": 0.404,
+        "min": 0.0,
+        "max": 2.0,
+        "corr_with_score": 0.1412
+      },
+      {
+        "feature": "answer_matches_expected",
+        "label": "Khớp đáp số cuối (0/1)",
+        "mean": 0.4,
+        "std": 0.49,
+        "min": 0.0,
+        "max": 1.0,
+        "corr_with_score": 0.3436
+      },
+      {
+        "feature": "difficulty_level",
+        "label": "Mức độ khó (1-3)",
+        "mean": 2.0,
+        "std": 0.707,
+        "min": 1.0,
+        "max": 3.0,
+        "corr_with_score": -0.085
+      }
+    ]
+  }
+}

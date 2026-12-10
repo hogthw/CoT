@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Local runtime SQLite DB (auto-created & seeded from benchmark_vn_math.json on startup)
+verified-cot-grader/data/grader.db
+verified-cot-grader/data/*.db-journal
